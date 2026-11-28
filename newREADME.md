@@ -192,6 +192,20 @@ VOICE_0_SUSTAIN=0.7
 VOICE_0_RELEASE_MS=200
 ```
 
+To change the settings you have to open `synth.env` and edit the values. For example,
+change `VOICE_0_TYPE=square` to `VOICE_0_TYPE=sine` to use a sine wave.
+
+Then save the file, regenerate the hardware, rebuild the bitstream in Vivado and
+program the FPGA with the new bitstream to apply the changes.
+
+On Unix systems, we can select a different config file with:
+
+```sh
+export SYNTH_CONFIG=my/config/path
+```
+
+Just replace `my/config/path` with the path to the config file and then run the sbt commands from the same terminal.
+
 | Setting | Values | Default |
 | --- | --- | --- |
 | `AMOUNT_FREQ` | 1-16 notes for the switch-based MVP | `16` |
