@@ -66,7 +66,9 @@ class Nexys4Clock extends BlackBox with HasBlackBoxInline {
     val clk25 = Output(Clock())
     val locked = Output(Bool())
   })
-  setInline("Nexys4Clock.sv", """
+  setInline(
+    "Nexys4Clock.sv",
+    """
 module Nexys4Clock(input clk100, input reset, output clk25, output locked);
   wire feedback, feedbackBuffered, outputClock;
   MMCME2_BASE #(
@@ -81,7 +83,8 @@ module Nexys4Clock(input clk100, input reset, output clk25, output locked);
   BUFG feedbackBuffer (.I(feedback), .O(feedbackBuffered));
   BUFG outputBuffer (.I(outputClock), .O(clk25));
 endmodule
-""")
+"""
+  )
 }
 
 // Assert immediately on reset/clock loss; release after two core clocks.
@@ -129,7 +132,10 @@ class Nexys4Wrapper extends RawModule {
 
   // Keep the synth's registers synchronously reset, including BRAM controls.
   // The synchronizer still asserts the reset request immediately on clock loss.
-  withClockAndReset(clockGenerator.io.clk25, resetSynchronizer.coreReset.asBool) {
+  withClockAndReset(
+    clockGenerator.io.clk25,
+    resetSynchronizer.coreReset.asBool
+  ) {
     val synth = Module(
       new SynthTop(
         clockFrequency = Nexys4.clockFrequency
@@ -141,11 +147,17 @@ class Nexys4Wrapper extends RawModule {
     synth.io.rx := io.rx
     io.heldBin := synth.io.heldBin
 
-    val segDec = Module(new SevenSegDisplay(clockFrequency=Nexys4.clockFrequency, refreshRate=1000, numAnodes=Nexys4.numAnodes))
+    val segDec = Module(
+      new SevenSegDisplay(
+        clockFrequency = Nexys4.clockFrequency,
+        refreshRate = 1000,
+        numAnodes = Nexys4.numAnodes
+      )
+    )
     segDec.io.value := synth.io.heldBin
     io.seg := segDec.io.seg
     io.an := segDec.io.an
-  
+
     // Set AUD_PWM to be high-Z instead of 1
     val pwmDriver = Module(new MVPBlackBox)
     pwmDriver.io.in_AUD_PWM := synth.io.out
@@ -155,5 +167,5 @@ class Nexys4Wrapper extends RawModule {
 }
 
 object Nexys4Gen extends App {
-  val rtl = VerilogGen(new Nexys4Wrapper, "strings.sv")
+  val rtl = VerilogGen(new Nexys4Wrapper, s"${Env.fileName}.sv")
 }
