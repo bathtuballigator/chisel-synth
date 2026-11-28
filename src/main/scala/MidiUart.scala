@@ -14,7 +14,7 @@ class MidiIO extends Bundle {
   val data2 = Output(UInt(7.W))
   val held = Output(
     UInt(128.W)
-  ) // One hot coded. Currently held notes. Across all channels.
+  ) // `bit n = midi note n currently held`. Across all channels.
 }
 
 /** |     Status     |       Message       |    Data 1    |      Data 2      |
