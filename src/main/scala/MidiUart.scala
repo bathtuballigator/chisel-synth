@@ -85,7 +85,7 @@ class MidiParser extends Module {
   // We need to check the current incoming status and not the saved
   val isStatus = midiByte(7)
   val statusIn = midiByte.asTypeOf(new Status)
-  val isSystem = statusIn.status === MidiStatus.systemMessage
+  val isSystem = isStatus && statusIn.status === MidiStatus.systemMessage
   val channelLt8 = statusIn.channel < 8.U
   val isSystemCommon = isSystem && channelLt8
   val isSystemRealTime = isSystem && !channelLt8

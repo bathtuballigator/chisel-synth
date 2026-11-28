@@ -96,7 +96,11 @@ class MidiTopSpec extends AnyFlatSpec with ChiselScalatestTester with Matchers {
   it should "Unset note on with velocity = 0" in run { d =>
     d.send(0x90, 0x10, 0x00)
     d.events.toSeq shouldBe Seq(Ev("off", 0, 0x10, 0x00))
+  }
 
+  it should "Set note on with velocity = 127" in run { d =>
+    d.send(0x90, 0x10, 127)
+    d.events.toSeq shouldBe Seq(Ev("on", 0, 0x10, 127))
   }
 
   "MidiTop" should "decode a note on and track it as held" in run { d =>
