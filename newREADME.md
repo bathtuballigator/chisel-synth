@@ -74,7 +74,6 @@ It can be played live with a MIDI controller by connecting the FPGA to a compute
       - [System Real-Time Messages (top priority)](#system-real-time-messages-top-priority)
     - [What our implementation does](#what-our-implementation-does)
   - [Polyphony](#polyphony)
-    - [FirstNSetBits](#firstnsetbits)
   - [Testing](#testing)
 - [Discussion](#discussion)
   - [Future prospects](#future-prospects)
@@ -372,7 +371,23 @@ We drop system messages
 
 ## Polyphony
 
-### FirstNSetBits
+The midi implementation technically allows all keys to be played at the same time.
+
+We can only play one frequency at a time per voice module. Therefore it scales every time we want to be able to play multiple keys at once (polyphony).
+
+Therefore we need to set a cap on how many of the held midi notes should be taken into consideration.
+
+We do this by
+- Having `polyphonyCount` in `Env.scala`
+  - `polyphonyCount` will be referred to as `n`
+- Going through `midi.held`
+- Count up when we meet a 1
+- Stop when no more 1s are present in held
+  - Or `count==n`
+- Output
+  - `Vec(n, UInt)` corresponding to Midi Value of held notes
+  - `Vec(n, Bool)` temperature coded for which of the `n` notes are active
+
 
 ## Testing
 
@@ -420,6 +435,7 @@ Claude Opus was used to research Midi
 - Teaching how it works
 - Which things to be aware of
 
+Claude Opus has made `build_all.tcl` for generating bitstream of all generated files.
 
 # Sources
 
