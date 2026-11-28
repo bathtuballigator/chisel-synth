@@ -89,19 +89,23 @@ class MidiParser extends Module {
           hasData1 := false.B
         }
     }.elsewhen(
-      !hasData1
+      status.asUInt =/= 0.U
     ) { // it is not a status msg and we have not received any data yet
-      // we always receive data in this case
-      data1 := midiByte
-      hasData1 := hasTwoData // if we only need to receive data1 we keep doing that (running status)
-    }.elsewhen(hasTwoData) { // this type of status requires data1 and data2
-      data2 := midiByte
-      hasData1 := false.B // we have running status. So we are ready to receive more data
-    }.elsewhen(!hasTwoData) {
-      outMsg.status := status
-      outMsg.data1 := data1
-      outMsg.data2 := 0.U
-      outValid
+      when(!hasTwoData) { // we can just pass data1 directly
+        outMsg.status := status
+        outMsg.data1 := midiByte(6, 0)
+        outMsg.data2 := 0.U
+        outValid := true.B
+      }.elsewhen(!hasData1) {  // status has two datas. we need to save data1
+        data1 := midiByte(6, 0)
+        hasData1 := true.B
+      }.otherwise {  // we have data1. We forward data2 and are ready for data1 again
+        outMsg.status := status
+        outMsg.data1 := data1
+        outMsg.data2 := midiByte(6, 0)
+        outValid := true.B
+        hasData1 := false.B  // ready for data1 again
+      }
     }
   }
 
@@ -109,3 +113,5 @@ class MidiParser extends Module {
   io.msg.bits := outMsg
 
 }
+
+
