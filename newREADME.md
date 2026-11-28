@@ -62,7 +62,14 @@ It can be played live with a MIDI controller by connecting the FPGA to a compute
   - [File Structure](#file-structure)
 - [Using the Synthesizer](#using-the-synthesizer)
   - [Configuration](#configuration)
+  - [Running the project](#running-the-project)
+    - [Environment setup](#environment-setup)
+    - [Check the settings](#check-the-settings)
+    - [Generate the hardware](#generate-the-hardware)
+    - [Start MIDI input](#start-midi-input)
+    - [Run tests](#run-tests)
 - [Implementation](#implementation)
+  - [Design decisions](#design-decisions)
   - [Schematic](#schematic)
   - [Nexys DDR4 Audio Output Specs](#nexys-ddr4-audio-output-specs)
   - [Testing](#testing)
@@ -82,7 +89,7 @@ It can be played live with a MIDI controller by connecting the FPGA to a compute
 | Config file     | .env file | A file configuring the synthesizer. Voice types and Envelope                                                                              |
 | MIDI            | midi      | Serial protocol. Here used for sending on/off signals for specific notes. Protocol also has 16 channels and velocity which is unused here |
 | Midi Controller | Keyboard  | A device capable of sending Midi signals through a cable. Usually a Piano or Drumpad layout                                               |
-| ADSR Envelope   | Envelope  | Describing volume over time. Measured in ms. Attack, Decay, Sustain, Release. ![alt text](docs/adsr_envelope.png)[^envelopeImg]           |
+| ADSR Envelope   | Envelope  | Volume over time. Attack, decay and release are measured in ms. Sustain is a level from 0 to 1. ![alt text](docs/adsr_envelope.png)[^envelopeImg] |
 | Synthesizer     | synth     | Describing the whole project running on the FPGA                                                                                          |
 |                 |           |                                                                                                                                           |
 
@@ -115,24 +122,9 @@ Python 3.11 has been used for this project.
 
 ### Venv
 
-```
-python -m venv .venv
-```
-
-**Activate Venv Powershell**
-```ps1
-.\.venv\Scripts\activate.ps1
-```
-**Activate Venv Unix**
-```sh
-source ./.venv/bin/activate
-```
-
-**Install requirement**
-Assuming venv activated and in root of project
-```sh
-pip install -r ./scripts/requirements.txt
-```
+A Python virtual environment is used for the MIDI forwarding script.
+The commands to create it and install the requirements are under
+[Environment setup](#environment-setup).
 
 ## Requirements
 
@@ -189,41 +181,159 @@ VOICE_0_SUSTAIN=0.7
 VOICE_0_RELEASE_MS=200
 ```
 
-- Up to 3 voices can be configured
-- Waveforms can be `square`, `sine`, `sawtooth` or `triangle`
-- Attack, decay and release are given in milliseconds
-- Sustain is a level between 0 and 1
-- Setting `ENVELOPE_ENABLED=false` turns off the envelope for that voice
+| Setting | Values | Default |
+| --- | --- | --- |
+| `AMOUNT_FREQ` | 1-16 notes for the switch-based MVP | `16` |
+| `ROOT_MIDI_NOTE` | First MVP note, 0-127 (`60` = C4, `69` = A4) | `69` |
+| `VOICE_COUNT` | 1-3 voices | `1` |
+| `VOICE_n_TYPE` | `square`, `sine`, `sawtooth` or `triangle` | `square` |
+| `VOICE_n_ENVELOPE_ENABLED` | `true` for ADSR, `false` to turn it off | `false` |
+| `VOICE_n_ATTACK_MS` | Attack time in whole ms, 0 or higher | `10` |
+| `VOICE_n_DECAY_MS` | Decay time in whole ms, 0 or higher | `100` |
+| `VOICE_n_SUSTAIN` | Sustain level, 0-1 | `0.7` |
+| `VOICE_n_RELEASE_MS` | Release time in whole ms, 0 or higher | `200` |
+
+Defaults are used when a setting is left out. `AMOUNT_FREQ` and `ROOT_MIDI_NOTE`
+are kept for the older switch-based MVP. The MIDI synth uses the notes received
+over UART. For the MVP, `ROOT_MIDI_NOTE + AMOUNT_FREQ - 1` must not exceed 127.
 
 To add another voice, we would have to increase `VOICE_COUNT` and add the same settings with
-`VOICE_1_` and use `VOICE_2_` for a third voice, etc.
+`VOICE_1_` and use `VOICE_2_` for a third voice. Replace `n` in the table with
+the voice number, starting at `0`.
 
-**Check the settings**
+## Running the project
 
-The terminal needs to be in the root of the project, then:
+Run the commands below from the root of the project, where `build.sbt` is located.
+
+### Environment setup
+
+Create a Python environment for the MIDI forwarding script:
+
+```sh
+python -m venv .venv
+```
+
+**Activate Venv Powershell**
+
+```ps1
+.\.venv\Scripts\activate.ps1
+```
+
+**Activate Venv Unix**
+
+```sh
+source ./.venv/bin/activate
+```
+
+With the environment activated, install the requirements:
+
+```sh
+pip install -r ./scripts/requirements.txt
+```
+
+### Check the settings
+
+After editing `synth.env`, check the values that will be used:
 
 ```sh
 sbt "runMain ShowSynthConfig"
 ```
 
-**Generate the hardware**
+### Generate the hardware
 
 ```sh
 sbt "runMain Nexys4Gen"
 ```
 
-This generates `generated/threeVoices.sv`.
+The SystemVerilog is written to `generated/<feature>.sv`. Here, `<feature>`
+stands for the output name chosen in the generator. Use the actual output path
+printed in the terminal.
 
 In Vivado, we can then use:
 
-- Design source: `generated/threeVoices.sv`
-- Constraints: `xdc_files/Nexys4DDR_three_voices.xdc`
+- Design source: the generated `generated/<feature>.sv` file
+- Constraints: the matching XDC file from `xdc_files/`
 - Top module: `Nexys4Wrapper`
+
+The XDC must match the selected design and its ports. Run synthesis,
+implementation and Generate Bitstream, then program the FPGA.
 
 After changing the config we can then regenerate the hardware, rebuild the bitstream
 in Vivado and program the FPGA.
 
+### Start MIDI input
+
+Set `SERIAL_PORT` in `scripts/midi_forward.py` to the board's COM port.
+The current UART rate is 115200 baud, which must match the FPGA.
+
+With the Python environment activated:
+
+```sh
+python scripts/midi_forward.py
+```
+
+The script supports a MIDI controller, PC keystrokes and MIDI file playback.
+`F1` toggles playback of the selected `MIDI_FILE`, and `F2` switches between
+the controller and PC keyboard. Use `Esc` or `Ctrl+C` to stop.
+
+### Run tests
+
+Run all tests:
+
+```sh
+sbt test
+```
+
+Or run a test group separately:
+
+**Configuration loading**
+
+```sh
+sbt "testOnly SynthConfigSpec SynthConfigHardwareSpec"
+```
+
+**Oscillator waveforms**
+
+```sh
+sbt "testOnly OscillatorWaveformSpec SquareOscSpec"
+```
+
+**MIDI input**
+
+```sh
+sbt "testOnly MidiTopSpec MidiParserSpec"
+```
+
+**ADSR envelopes**
+
+```sh
+sbt "testOnly ADSREnvelopeSpec SynthEnvelopeSpec"
+```
+
+**PWM mixing**
+
+```sh
+sbt "testOnly PWMGeneratorSpec PWMSpec"
+```
+
+See [Testing](#testing) for a short description of each group.
+
 # Implementation
+
+## Design decisions
+
+- We use a readable `.env` file so the voices and envelopes can be configured
+  before building. Only the selected waveform voices are generated.
+- MIDI pitch values are calculated in Scala before generation. The oscillators
+  use these precomputed values to avoid a hardware divider for pitch changes.
+- One note selector is shared between the voice banks to avoid duplicating it.
+  Notes keep their slots during release so the fade-out can finish.
+- Each note's envelope is applied before mixing, allowing notes to be at
+  different envelope stages at the same time.
+- The mixed samples are normalized by the number of oscillator inputs to keep
+  the result within the PWM range.
+- We use a 25 MHz core clock to address the timing problems at 50 MHz. An MMCM
+  produces this clock from the board's 100 MHz oscillator.
 
 ## Schematic
 
@@ -237,7 +347,7 @@ in Vivado and program the FPGA.
 
 
 > [!CAUTION]
-> Input should be low impedance `Z` for logic `1`. For logic `0` output should not be driven.
+> `AUD_PWM` should be high impedance (`Z`) for logic `1` and driven low for logic `0`.
 > [^nexys4Pwm]
 
 > [!NOTE]
@@ -250,7 +360,7 @@ in Vivado and program the FPGA.
 
 Generating a signal is simple
 - Connect output to a PWM generator
-  - setting duty cycle to what frequency we want to produce
+  - setting the duty cycle from the current mixed audio sample
 
 Sample verilog code included below
 
@@ -281,58 +391,33 @@ endmodule
 
 ## Testing
 
-Run all tests from the root of the project:
-
-```sh
-sbt test
-```
-
-The test groups can also be run separately:
+The commands for all tests and individual groups are under
+[Run tests](#run-tests).
 
 **Configuration loading**
 
 Checks that settings load correctly, invalid values are rejected and the older
 MVP's configured note bank works.
 
-```sh
-sbt "testOnly SynthConfigSpec SynthConfigHardwareSpec"
-```
-
 **Oscillator waveforms**
 
 Checks that all four waveforms produce the expected output and respond
 correctly to pitch changes and reset.
-
-```sh
-sbt "testOnly OscillatorWaveformSpec SquareOscSpec"
-```
 
 **MIDI input**
 
 Checks that MIDI messages are decoded correctly and that held notes update
 when keys are pressed or released.
 
-```sh
-sbt "testOnly MidiTopSpec MidiParserSpec"
-```
-
 **ADSR envelopes**
 
 Checks the attack, decay, sustain and release stages, including that notes
 fade out correctly after release.
 
-```sh
-sbt "testOnly ADSREnvelopeSpec SynthEnvelopeSpec"
-```
-
 **PWM mixing**
 
 Checks that multiple voices mix correctly and that different sample levels
 produce the expected PWM duty cycle.
-
-```sh
-sbt "testOnly PWMGeneratorSpec PWMSpec"
-```
 
 # Discussion
 
