@@ -1,9 +1,16 @@
 import chisel3._
 import chisel3.util._
 
-class MidiIO extends Bundle {
+class MidiParserIO extends Bundle {
   val in = Flipped(new UartIO())
   val msg = DecoupledIO(new MidiMsg())
+}
+class MidiIO extends Bundle {
+  val rx = Input(Bool())
+  val status = Output(new Status())
+  val data1 = Output(UInt(7.W))
+  val data2 = Output(UInt(7.W))
+  val held = Output(UInt(128.W)) // One hot coded. Currently held notes.
 }
 
 /** |     Status     |       Message       |    Data 1    |      Data 2      |
@@ -43,7 +50,7 @@ class MidiMsg extends Bundle {
 }
 
 class MidiParser extends Module {
-  val io = IO(new MidiIO)
+  val io = IO(new MidiParserIO)
   io.in.ready := true.B // we do not stall inputs
 
   private val zeroByte = 0.U(8.W)
@@ -96,15 +103,15 @@ class MidiParser extends Module {
         outMsg.data1 := midiByte(6, 0)
         outMsg.data2 := 0.U
         outValid := true.B
-      }.elsewhen(!hasData1) {  // status has two datas. we need to save data1
+      }.elsewhen(!hasData1) { // status has two datas. we need to save data1
         data1 := midiByte(6, 0)
         hasData1 := true.B
-      }.otherwise {  // we have data1. We forward data2 and are ready for data1 again
+      }.otherwise { // we have data1. We forward data2 and are ready for data1 again
         outMsg.status := status
         outMsg.data1 := data1
         outMsg.data2 := midiByte(6, 0)
         outValid := true.B
-        hasData1 := false.B  // ready for data1 again
+        hasData1 := false.B // ready for data1 again
       }
     }
   }
@@ -114,4 +121,51 @@ class MidiParser extends Module {
 
 }
 
+/** Top level Midi. Sends out data and held notes. data1 and data2 comes from
+  * real constructed messages but brings no guarantees that it is notes.
+  *
+  * io.held should be used to keep track of which notes are held.
+  *
+  * @param clkHz
+  * @param baud
+  */
+class MidiTop(clkHz: Int = Nexys4.clockFrequency, baud: Int = Midi.midiBaudRate)
+    extends Module {
+  val io = IO(new MidiIO)
 
+  val uart = Module(new UartRx(clkHz, baud))
+  val parser = Module(new MidiParser)
+
+  uart.io.rxd := io.rx
+  parser.io.in <> uart.io.channel
+
+  val m = parser.io.msg
+  val msg = Reg(new MidiMsg)
+  val msgValid = RegNext(m.fire, false.B)
+
+  when(m.fire) {
+    msg := m.bits
+  }
+  m.ready := true.B
+
+  val kind = msg.status.status
+
+  // Handle note-on with velocity=0 means note-off
+  // We only want one pulse per msg. Therefore `msgValid && `
+  val isOn = msgValid && (kind === MidiStatus.noteOn && (msg.data2 =/= 0.U))
+  val isOff =
+    msgValid && (kind === MidiStatus.noteOff || (kind === MidiStatus.noteOn && msg.data2 === 0.U))
+
+  val held = RegInit(0.U(128.W))
+  when(isOn) {
+    held(msg.data1) := true.B
+  }
+  when(isOff) {
+    held(msg.data1) := false.B
+  }
+
+  io.status := msg.status
+  io.data1 := msg.data1
+  io.data2 := msg.data2
+  io.held := held.asUInt
+}
