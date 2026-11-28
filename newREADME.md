@@ -66,10 +66,11 @@ It can be played live with a MIDI controller by connecting the FPGA to a compute
 - [Implementation](#implementation)
   - [Schematic](#schematic)
   - [Nexys DDR4 Audio Output Specs](#nexys-ddr4-audio-output-specs)
-  - [](#)
+  - [Midi](#midi)
   - [Testing](#testing)
 - [Discussion](#discussion)
   - [Future prospects](#future-prospects)
+  - [Acknowledgements](#acknowledgements)
   - [AI Acknowledgements](#ai-acknowledgements)
 - [Sources](#sources)
 
@@ -248,7 +249,9 @@ endmodule
   - PWM frequency at least one order of magnitude higher than produced audio
   - System clock in the MHz should meet this constraint with plenty of room
 
-## 
+## Midi
+
+
 
 
 ## Testing
@@ -257,16 +260,28 @@ endmodule
 
 ## Future prospects
 
+## Acknowledgements
+
+UartRx from the [ip-contributions](https://github.com/freechipsproject/ip-contributions/blob/master/src/main/scala/chisel/lib/uart/Uart.scala) has been copied into `UartRx.scala`
+- ip-contributions/latest is version 5.0.0
+- ip-contributions follows template from https://unlicensed.org
+
 ## AI Acknowledgements
 
 Copilot in VSCode was used intermittently to auto-complete code.
 
-Claude Opus was used to create the SevenSeg functionality
+Claude Opus was used to create the `SevenSeg` functionality
 
-Claude Sonnet was used to create the VerilogGen object
+Claude Sonnet was used to create the `VerilogGen` object
+
+Claude Opus was used to research Midi
+- Teaching how it works
+- Which things to be aware of
+
 
 # Sources
 
 [^nexys4Manual]: https://digilent.com/reference/programmable-logic/nexys-4-ddr/reference-manual
 [^nexys4Pwm]: https://digilent.com/reference/programmable-logic/nexys-4-ddr/reference-manual#pulse-width_modulation
 [^envelopeImg]: https://commons.wikimedia.org/wiki/File:ADSR_v2.svg
+[^midiSpec]: https://drive.google.com/file/d/1ewRrvMEFRPlKon6nfSCxqnTMEu70sz0c/view 
