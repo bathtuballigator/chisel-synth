@@ -62,6 +62,8 @@ It can be played live with a MIDI controller by connecting the FPGA to a compute
   - [File Structure](#file-structure)
 - [Using the Synthesizer](#using-the-synthesizer)
   - [Configuration](#configuration)
+  - [Running the project](#running-the-project)
+    - [Run tests](#run-tests)
 - [Implementation](#implementation)
   - [Design](#design)
   - [Schematic](#schematic)
@@ -209,6 +211,50 @@ over UART. For the MVP, `ROOT_MIDI_NOTE + AMOUNT_FREQ - 1` cannot exceed 127.
 To add another voice, we would have to increase `VOICE_COUNT` and add the same settings with
 `VOICE_1_`, then use `VOICE_2_` for a third voice. etc.
 
+## Running the project
+
+### Run tests
+
+Run all tests from the root of the project:
+
+```sh
+sbt test
+```
+
+Or run a test group separately:
+
+**Configuration loading**
+
+```sh
+sbt "testOnly SynthConfigSpec SynthConfigHardwareSpec"
+```
+
+**Oscillator waveforms**
+
+```sh
+sbt "testOnly OscillatorWaveformSpec SquareOscSpec"
+```
+
+**MIDI input**
+
+```sh
+sbt "testOnly MidiTopSpec MidiParserSpec"
+```
+
+**ADSR envelopes**
+
+```sh
+sbt "testOnly ADSREnvelopeSpec SynthEnvelopeSpec"
+```
+
+**PWM mixing**
+
+```sh
+sbt "testOnly PWMGeneratorSpec PWMSpec"
+```
+
+See [Testing](#testing) for a short description of each group.
+
 # Implementation
 
 ## Design
@@ -282,58 +328,33 @@ endmodule
 
 ## Testing
 
-Run all tests from the root of the project:
-
-```sh
-sbt test
-```
-
-The test groups can also be run separately:
+The commands for all tests and individual groups are under
+[Run tests](#run-tests).
 
 **Configuration loading**
 
 Checks that settings load correctly, invalid values are rejected and the older
 MVP's configured note bank works.
 
-```sh
-sbt "testOnly SynthConfigSpec SynthConfigHardwareSpec"
-```
-
 **Oscillator waveforms**
 
 Checks that all four waveforms produce the expected output and respond
 correctly to pitch changes and reset.
-
-```sh
-sbt "testOnly OscillatorWaveformSpec SquareOscSpec"
-```
 
 **MIDI input**
 
 Checks that MIDI messages are decoded correctly and that held notes update
 when keys are pressed or released.
 
-```sh
-sbt "testOnly MidiTopSpec MidiParserSpec"
-```
-
 **ADSR envelopes**
 
 Checks the attack, decay, sustain and release stages, including that notes
 fade out correctly after release.
 
-```sh
-sbt "testOnly ADSREnvelopeSpec SynthEnvelopeSpec"
-```
-
 **PWM mixing**
 
 Checks that multiple voices mix correctly and that different sample levels
 produce the expected PWM duty cycle.
-
-```sh
-sbt "testOnly PWMGeneratorSpec PWMSpec"
-```
 
 # Discussion
 
