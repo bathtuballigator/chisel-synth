@@ -52,48 +52,48 @@
 
 // external module Nexys4Clock
 
-module ClockResetSynchronizer(	// \\src\\main\\scala\\NEXYS4Wrapper.scala:88:7
-  input  clock,	// \\src\\main\\scala\\NEXYS4Wrapper.scala:89:17
-         request,	// \\src\\main\\scala\\NEXYS4Wrapper.scala:90:19
-  output coreReset	// \\src\\main\\scala\\NEXYS4Wrapper.scala:91:21
+module ClockResetSynchronizer(	// \\src\\main\\scala\\NEXYS4Wrapper.scala:91:7
+  input  clock,	// \\src\\main\\scala\\NEXYS4Wrapper.scala:92:17
+         request,	// \\src\\main\\scala\\NEXYS4Wrapper.scala:93:19
+  output coreReset	// \\src\\main\\scala\\NEXYS4Wrapper.scala:94:21
 );
 
-  reg first;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:93:24
-  reg second;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:94:25
-  always @(posedge clock or posedge request) begin	// \\src\\main\\scala\\NEXYS4Wrapper.scala:89:17
-    if (request) begin	// \\src\\main\\scala\\NEXYS4Wrapper.scala:89:17
-      first <= 1'h1;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:88:7, :93:24
-      second <= 1'h1;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:88:7, :94:25
+  reg first;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:96:24
+  reg second;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:97:25
+  always @(posedge clock or posedge request) begin	// \\src\\main\\scala\\NEXYS4Wrapper.scala:92:17
+    if (request) begin	// \\src\\main\\scala\\NEXYS4Wrapper.scala:92:17
+      first <= 1'h1;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:91:7, :96:24
+      second <= 1'h1;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:91:7, :97:25
     end
-    else begin	// \\src\\main\\scala\\NEXYS4Wrapper.scala:89:17
-      first <= 1'h0;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:88:7, :93:24
-      second <= first;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:93:24, :94:25
+    else begin	// \\src\\main\\scala\\NEXYS4Wrapper.scala:92:17
+      first <= 1'h0;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:91:7, :96:24
+      second <= first;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:96:24, :97:25
     end
   end // always @(posedge, posedge)
-  `ifdef ENABLE_INITIAL_REG_	// \\src\\main\\scala\\NEXYS4Wrapper.scala:88:7
-    `ifdef FIRRTL_BEFORE_INITIAL	// \\src\\main\\scala\\NEXYS4Wrapper.scala:88:7
-      `FIRRTL_BEFORE_INITIAL	// \\src\\main\\scala\\NEXYS4Wrapper.scala:88:7
+  `ifdef ENABLE_INITIAL_REG_	// \\src\\main\\scala\\NEXYS4Wrapper.scala:91:7
+    `ifdef FIRRTL_BEFORE_INITIAL	// \\src\\main\\scala\\NEXYS4Wrapper.scala:91:7
+      `FIRRTL_BEFORE_INITIAL	// \\src\\main\\scala\\NEXYS4Wrapper.scala:91:7
     `endif // FIRRTL_BEFORE_INITIAL
-    initial begin	// \\src\\main\\scala\\NEXYS4Wrapper.scala:88:7
-      automatic logic [31:0] _RANDOM[0:0];	// \\src\\main\\scala\\NEXYS4Wrapper.scala:88:7
-      `ifdef INIT_RANDOM_PROLOG_	// \\src\\main\\scala\\NEXYS4Wrapper.scala:88:7
-        `INIT_RANDOM_PROLOG_	// \\src\\main\\scala\\NEXYS4Wrapper.scala:88:7
+    initial begin	// \\src\\main\\scala\\NEXYS4Wrapper.scala:91:7
+      automatic logic [31:0] _RANDOM[0:0];	// \\src\\main\\scala\\NEXYS4Wrapper.scala:91:7
+      `ifdef INIT_RANDOM_PROLOG_	// \\src\\main\\scala\\NEXYS4Wrapper.scala:91:7
+        `INIT_RANDOM_PROLOG_	// \\src\\main\\scala\\NEXYS4Wrapper.scala:91:7
       `endif // INIT_RANDOM_PROLOG_
-      `ifdef RANDOMIZE_REG_INIT	// \\src\\main\\scala\\NEXYS4Wrapper.scala:88:7
-        _RANDOM[/*Zero width*/ 1'b0] = `RANDOM;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:88:7
-        first = _RANDOM[/*Zero width*/ 1'b0][0];	// \\src\\main\\scala\\NEXYS4Wrapper.scala:88:7, :93:24
-        second = _RANDOM[/*Zero width*/ 1'b0][1];	// \\src\\main\\scala\\NEXYS4Wrapper.scala:88:7, :93:24, :94:25
+      `ifdef RANDOMIZE_REG_INIT	// \\src\\main\\scala\\NEXYS4Wrapper.scala:91:7
+        _RANDOM[/*Zero width*/ 1'b0] = `RANDOM;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:91:7
+        first = _RANDOM[/*Zero width*/ 1'b0][0];	// \\src\\main\\scala\\NEXYS4Wrapper.scala:91:7, :96:24
+        second = _RANDOM[/*Zero width*/ 1'b0][1];	// \\src\\main\\scala\\NEXYS4Wrapper.scala:91:7, :96:24, :97:25
       `endif // RANDOMIZE_REG_INIT
-      if (request) begin	// \\src\\main\\scala\\NEXYS4Wrapper.scala:88:7
-        first = 1'h1;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:88:7, :93:24
-        second = 1'h1;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:88:7, :94:25
+      if (request) begin	// \\src\\main\\scala\\NEXYS4Wrapper.scala:91:7
+        first = 1'h1;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:91:7, :96:24
+        second = 1'h1;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:91:7, :97:25
       end
     end // initial
-    `ifdef FIRRTL_AFTER_INITIAL	// \\src\\main\\scala\\NEXYS4Wrapper.scala:88:7
-      `FIRRTL_AFTER_INITIAL	// \\src\\main\\scala\\NEXYS4Wrapper.scala:88:7
+    `ifdef FIRRTL_AFTER_INITIAL	// \\src\\main\\scala\\NEXYS4Wrapper.scala:91:7
+      `FIRRTL_AFTER_INITIAL	// \\src\\main\\scala\\NEXYS4Wrapper.scala:91:7
     `endif // FIRRTL_AFTER_INITIAL
   `endif // ENABLE_INITIAL_REG_
-  assign coreReset = second;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:88:7, :94:25
+  assign coreReset = second;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:91:7, :97:25
 endmodule
 
 module UartRx(	// \\src\\main\\scala\\UartRx.scala:14:7
@@ -208,12 +208,14 @@ module MidiParser(	// \\src\\main\\scala\\MidiUart.scala:56:7
   reg [6:0] outMsg_data2;	// \\src\\main\\scala\\MidiUart.scala:68:19
   reg       outValid;	// \\src\\main\\scala\\MidiUart.scala:70:25
   always @(posedge clock) begin	// \\src\\main\\scala\\MidiUart.scala:56:7
+    automatic logic       isSystem;	// \\src\\main\\scala\\MidiUart.scala:88:27
     automatic logic       isSystemRealTime;	// \\src\\main\\scala\\MidiUart.scala:91:35
     automatic logic [7:0] _GEN;	// \\src\\main\\scala\\MidiUart.scala:105:19
     automatic logic       _GEN_0;	// \\src\\main\\scala\\MidiUart.scala:83:52
     automatic logic       _GEN_1;	// \\src\\main\\scala\\MidiUart.scala:66:22, :94:28, :95:27, :106:9
     automatic logic       _GEN_2;	// \\src\\main\\scala\\MidiUart.scala:107:27, :108:25, :112:31
-    isSystemRealTime = (&(io_in_bits[6:4])) & io_in_bits[3];	// \\src\\main\\scala\\MidiUart.scala:87:35, :88:34, :89:37, :91:35
+    isSystem = io_in_bits[7] & (&(io_in_bits[6:4]));	// \\src\\main\\scala\\MidiUart.scala:86:26, :87:35, :88:{27,46}
+    isSystemRealTime = isSystem & io_in_bits[3];	// \\src\\main\\scala\\MidiUart.scala:88:27, :89:37, :91:35
     _GEN = {statusReg_isStatus, statusReg_status, statusReg_channel};	// \\src\\main\\scala\\MidiUart.scala:63:26, :105:19
     _GEN_0 = statusReg_status[2:1] == 2'h2;	// \\src\\main\\scala\\MidiUart.scala:56:7, :63:26, :83:{45,52}
     _GEN_1 = isSystemRealTime | io_in_bits[7];	// \\src\\main\\scala\\MidiUart.scala:66:22, :86:26, :91:35, :94:28, :95:27, :106:9
@@ -230,7 +232,8 @@ module MidiParser(	// \\src\\main\\scala\\MidiUart.scala:56:7
       if (~io_in_valid | isSystemRealTime | ~(io_in_bits[7])) begin	// \\src\\main\\scala\\MidiUart.scala:63:26, :86:26, :91:35, :93:20, :94:28, :95:27
       end
       else begin	// \\src\\main\\scala\\MidiUart.scala:63:26, :93:20, :94:28
-        automatic logic isSystemCommon = (&(io_in_bits[6:4])) & ~(io_in_bits[3]);	// \\src\\main\\scala\\MidiUart.scala:87:35, :88:34, :89:37, :90:33
+        automatic logic isSystemCommon;	// \\src\\main\\scala\\MidiUart.scala:90:33
+        isSystemCommon = isSystem & ~(io_in_bits[3]);	// \\src\\main\\scala\\MidiUart.scala:88:27, :89:37, :90:33
         statusReg_isStatus <= ~isSystemCommon & io_in_bits[7];	// \\src\\main\\scala\\MidiUart.scala:63:26, :90:33, :97:30, :98:21, :101:{21,41}
         statusReg_status <= isSystemCommon ? 3'h0 : io_in_bits[6:4];	// \\src\\main\\scala\\MidiUart.scala:61:45, :63:26, :90:33, :97:30, :98:21, :101:{21,41}
         statusReg_channel <= isSystemCommon ? 4'h0 : io_in_bits[3:0];	// \\src\\main\\scala\\MidiUart.scala:61:45, :63:26, :90:33, :97:30, :98:21, :101:{21,41}
@@ -2309,53 +2312,53 @@ endmodule
 
 // external module MVPBlackBox
 
-module Nexys4Wrapper(	// \\src\\main\\scala\\NEXYS4Wrapper.scala:118:7
-  input        clock,	// \\src\\main\\scala\\NEXYS4Wrapper.scala:119:17
-               reset,	// \\src\\main\\scala\\NEXYS4Wrapper.scala:120:17
-  output       io_AUD_SD,	// \\src\\main\\scala\\NEXYS4Wrapper.scala:138:16
-  inout        io_AUD_PWM,	// \\src\\main\\scala\\NEXYS4Wrapper.scala:138:16
-  input        io_rx,	// \\src\\main\\scala\\NEXYS4Wrapper.scala:138:16
-  output [6:0] io_heldBin,	// \\src\\main\\scala\\NEXYS4Wrapper.scala:138:16
-               io_seg,	// \\src\\main\\scala\\NEXYS4Wrapper.scala:138:16
-  output [7:0] io_an	// \\src\\main\\scala\\NEXYS4Wrapper.scala:138:16
+module Nexys4Wrapper(	// \\src\\main\\scala\\NEXYS4Wrapper.scala:121:7
+  input        clock,	// \\src\\main\\scala\\NEXYS4Wrapper.scala:122:17
+               reset,	// \\src\\main\\scala\\NEXYS4Wrapper.scala:123:17
+  output       io_AUD_SD,	// \\src\\main\\scala\\NEXYS4Wrapper.scala:144:16
+  inout        io_AUD_PWM,	// \\src\\main\\scala\\NEXYS4Wrapper.scala:144:16
+  input        io_rx,	// \\src\\main\\scala\\NEXYS4Wrapper.scala:144:16
+  output [6:0] io_heldBin,	// \\src\\main\\scala\\NEXYS4Wrapper.scala:144:16
+               io_seg,	// \\src\\main\\scala\\NEXYS4Wrapper.scala:144:16
+  output [7:0] io_an	// \\src\\main\\scala\\NEXYS4Wrapper.scala:144:16
 );
 
-  wire       _synth_io_out;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:133:23
-  wire [6:0] _synth_io_heldBin;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:133:23
-  wire       _resetSynchronizer_coreReset;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:126:33
-  wire       _clockGenerator_clk25;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:122:30
-  wire       _clockGenerator_locked;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:122:30
-  Nexys4Clock clockGenerator (	// \\src\\main\\scala\\NEXYS4Wrapper.scala:122:30
+  wire       _synth_io_out;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:139:23
+  wire [6:0] _synth_io_heldBin;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:139:23
+  wire       _resetSynchronizer_coreReset;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:129:33
+  wire       _clockGenerator_clk25;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:125:30
+  wire       _clockGenerator_locked;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:125:30
+  Nexys4Clock clockGenerator (	// \\src\\main\\scala\\NEXYS4Wrapper.scala:125:30
     .clk100 (clock),
-    .reset  (~reset),	// \\src\\main\\scala\\NEXYS4Wrapper.scala:123:47
+    .reset  (~reset),	// \\src\\main\\scala\\NEXYS4Wrapper.scala:126:47
     .clk25  (_clockGenerator_clk25),
     .locked (_clockGenerator_locked)
   );
-  ClockResetSynchronizer resetSynchronizer (	// \\src\\main\\scala\\NEXYS4Wrapper.scala:126:33
-    .clock     (_clockGenerator_clk25),	// \\src\\main\\scala\\NEXYS4Wrapper.scala:122:30
-    .request   (~reset | ~_clockGenerator_locked),	// \\src\\main\\scala\\NEXYS4Wrapper.scala:122:30, :123:47, :128:{43,46}
+  ClockResetSynchronizer resetSynchronizer (	// \\src\\main\\scala\\NEXYS4Wrapper.scala:129:33
+    .clock     (_clockGenerator_clk25),	// \\src\\main\\scala\\NEXYS4Wrapper.scala:125:30
+    .request   (~reset | ~_clockGenerator_locked),	// \\src\\main\\scala\\NEXYS4Wrapper.scala:125:30, :126:47, :131:{43,46}
     .coreReset (_resetSynchronizer_coreReset)
   );
-  SynthTop synth (	// \\src\\main\\scala\\NEXYS4Wrapper.scala:133:23
-    .clock      (_clockGenerator_clk25),	// \\src\\main\\scala\\NEXYS4Wrapper.scala:122:30
-    .reset      (_resetSynchronizer_coreReset),	// \\src\\main\\scala\\NEXYS4Wrapper.scala:126:33
+  SynthTop synth (	// \\src\\main\\scala\\NEXYS4Wrapper.scala:139:23
+    .clock      (_clockGenerator_clk25),	// \\src\\main\\scala\\NEXYS4Wrapper.scala:125:30
+    .reset      (_resetSynchronizer_coreReset),	// \\src\\main\\scala\\NEXYS4Wrapper.scala:129:33
     .io_out     (_synth_io_out),
     .io_rx      (io_rx),
     .io_heldBin (_synth_io_heldBin)
   );
-  SevenSegDisplay segDec (	// \\src\\main\\scala\\NEXYS4Wrapper.scala:144:24
-    .clock    (_clockGenerator_clk25),	// \\src\\main\\scala\\NEXYS4Wrapper.scala:122:30
-    .reset    (_resetSynchronizer_coreReset),	// \\src\\main\\scala\\NEXYS4Wrapper.scala:126:33
-    .io_value (_synth_io_heldBin),	// \\src\\main\\scala\\NEXYS4Wrapper.scala:133:23
+  SevenSegDisplay segDec (	// \\src\\main\\scala\\NEXYS4Wrapper.scala:150:24
+    .clock    (_clockGenerator_clk25),	// \\src\\main\\scala\\NEXYS4Wrapper.scala:125:30
+    .reset    (_resetSynchronizer_coreReset),	// \\src\\main\\scala\\NEXYS4Wrapper.scala:129:33
+    .io_value (_synth_io_heldBin),	// \\src\\main\\scala\\NEXYS4Wrapper.scala:139:23
     .io_seg   (io_seg),
     .io_an    (io_an)
   );
-  MVPBlackBox pwmDriver (	// \\src\\main\\scala\\NEXYS4Wrapper.scala:150:27
-    .in_AUD_PWM (_synth_io_out),	// \\src\\main\\scala\\NEXYS4Wrapper.scala:133:23
+  MVPBlackBox pwmDriver (	// \\src\\main\\scala\\NEXYS4Wrapper.scala:162:27
+    .in_AUD_PWM (_synth_io_out),	// \\src\\main\\scala\\NEXYS4Wrapper.scala:139:23
     .AUD_PWM    (io_AUD_PWM)
   );
-  assign io_AUD_SD = 1'h1;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:118:7, :139:15
-  assign io_heldBin = _synth_io_heldBin;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:118:7, :133:23
+  assign io_AUD_SD = 1'h1;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:121:7, :145:15
+  assign io_heldBin = _synth_io_heldBin;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:121:7, :139:23
 endmodule
 
 
