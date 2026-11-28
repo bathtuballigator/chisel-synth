@@ -3,14 +3,18 @@ import chisel3.util._
 
 class MidiParserIO extends Bundle {
   val in = Flipped(new UartIO())
-  val msg = DecoupledIO(new MidiMsg())
+  val msg = DecoupledIO(new MidiMsg)
 }
 class MidiIO extends Bundle {
   val rx = Input(Bool())
-  val status = Output(new Status())
+  val noteOn = Output(Bool())
+  val noteOff = Output(Bool())
+  val channel = Output(UInt(4.W))
   val data1 = Output(UInt(7.W))
   val data2 = Output(UInt(7.W))
-  val held = Output(UInt(128.W)) // One hot coded. Currently held notes.
+  val held = Output(
+    UInt(128.W)
+  ) // One hot coded. Currently held notes. Across all channels.
 }
 
 /** |     Status     |       Message       |    Data 1    |      Data 2      |
@@ -56,15 +60,15 @@ class MidiParser extends Module {
   private val zeroByte = 0.U(8.W)
   private val zeroStatus = zeroByte.asTypeOf(new Status)
 
-  val status = RegInit(
+  val statusReg = RegInit(
     zeroStatus
   ) // the running status. Kept the same until new status arrives. 0 means no status yet.
   val data1 = RegInit(zeroByte)
   val hasData1 = RegInit(0.B)
-  val data2 = RegInit(zeroByte)
   val outMsg = Reg(new MidiMsg)
 
   val outValid = RegInit(0.B)
+  outValid := false.B // default val
 
   val midiByte = io.in.bits
 
@@ -76,44 +80,46 @@ class MidiParser extends Module {
     *
     * We check that middle bits =/= 0b10
     */
-  val hasTwoData = (status.status.asUInt)(2, 1) =/= 0b10.U
+  val hasTwoData = (statusReg.status.asUInt)(2, 1) =/= 0b10.U
 
+  // We need to check the current incoming status and not the saved
   val isStatus = midiByte(7)
-  val isSystem = status.status === MidiStatus.systemMessage
-  val channelLt8 = status.channel < 8.U
+  val statusIn = midiByte.asTypeOf(new Status)
+  val isSystem = statusIn.status === MidiStatus.systemMessage
+  val channelLt8 = statusIn.channel < 8.U
   val isSystemCommon = isSystem && channelLt8
   val isSystemRealTime = isSystem && !channelLt8
 
   when(io.in.fire) {
-    when(isStatus) {
-      when(isSystemCommon) { // system-common clears running status
-        status := zeroStatus // we do not care about status until we get a channel status
+    when(isSystemRealTime) {} // We ignore real time messages
+      .elsewhen(isStatus) {
         hasData1 := false.B
-      }.elsewhen(isSystemRealTime) {} // We ignore real time messages
-        .otherwise {
+        when(isSystemCommon) { // system-common clears running status
+          statusReg := zeroStatus // we do not care about status until we get a channel status
+        }.otherwise {
           // we set status and wait for data
-          status := midiByte
-          hasData1 := false.B
+          statusReg := midiByte.asTypeOf(new Status)
         }
-    }.elsewhen(
-      status.asUInt =/= 0.U
-    ) { // it is not a status msg and we have not received any data yet
-      when(!hasTwoData) { // we can just pass data1 directly
-        outMsg.status := status
-        outMsg.data1 := midiByte(6, 0)
-        outMsg.data2 := 0.U
-        outValid := true.B
-      }.elsewhen(!hasData1) { // status has two datas. we need to save data1
-        data1 := midiByte(6, 0)
-        hasData1 := true.B
-      }.otherwise { // we have data1. We forward data2 and are ready for data1 again
-        outMsg.status := status
-        outMsg.data1 := data1
-        outMsg.data2 := midiByte(6, 0)
-        outValid := true.B
-        hasData1 := false.B // ready for data1 again
       }
-    }
+      .elsewhen( // it is not a status msg and we have not received any data yet
+        statusReg.asUInt =/= zeroStatus.asUInt
+      ) {
+        when(!hasTwoData) { // we can just pass data1 directly
+          outMsg.status := statusReg
+          outMsg.data1 := midiByte(6, 0)
+          outMsg.data2 := 0.U
+          outValid := true.B
+        }.elsewhen(!hasData1) { // status has two datas. we need to save data1
+          data1 := midiByte(6, 0)
+          hasData1 := true.B
+        }.otherwise { // we have data1. We forward data2 and are ready for data1 again
+          outMsg.status := statusReg
+          outMsg.data1 := data1
+          outMsg.data2 := midiByte(6, 0)
+          outValid := true.B
+          hasData1 := false.B // ready for data1 again
+        }
+      }
   }
 
   io.msg.valid := outValid
@@ -156,7 +162,7 @@ class MidiTop(clkHz: Int = Nexys4.clockFrequency, baud: Int = Midi.midiBaudRate)
   val isOff =
     msgValid && (kind === MidiStatus.noteOff || (kind === MidiStatus.noteOn && msg.data2 === 0.U))
 
-  val held = RegInit(0.U(128.W))
+  val held = RegInit(VecInit(Seq.fill(128)(0.B)))
   when(isOn) {
     held(msg.data1) := true.B
   }
@@ -164,7 +170,9 @@ class MidiTop(clkHz: Int = Nexys4.clockFrequency, baud: Int = Midi.midiBaudRate)
     held(msg.data1) := false.B
   }
 
-  io.status := msg.status
+  io.noteOn := isOn
+  io.noteOff := isOff
+  io.channel := msg.status.channel
   io.data1 := msg.data1
   io.data2 := msg.data2
   io.held := held.asUInt

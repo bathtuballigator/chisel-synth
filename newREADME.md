@@ -54,7 +54,6 @@ It can be played live with a MIDI controller by connecting the FPGA to a compute
   - [Dependencies](#dependencies)
     - [JDK 11 or newer](#jdk-11-or-newer)
     - [SBT](#sbt)
-    - [Verilator](#verilator)
     - [Synthesis tool](#synthesis-tool)
     - [Python](#python)
     - [Venv](#venv)
@@ -100,11 +99,6 @@ We recommend using Java 11 or later LTS releases. [Adoptium](https://adoptium.ne
 ### SBT
 
 You can download it [here](https://www.scala-sbt.org/download.html).
-
-### Verilator
-
-The test with `svsim` needs Verilator installed.
-See Verilator installation instructions [here](https://verilator.org/guide/latest/install.html).
 
 ### Synthesis tool
 We used [Vivado 2025-1](https://www.amd.com/en/support/downloads/adaptive-socs-and-fpgas/development-tools/2025-1.html)
