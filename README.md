@@ -99,6 +99,7 @@ It can be played live with a MIDI controller by connecting the FPGA to a compute
     - [Configurable Voices and Envelope Presets](#configurable-voices-and-envelope-presets)
     - [Selective Voice Generation](#selective-voice-generation)
     - [Presets Mapping](#presets-mapping)
+  - [Hardware Utilization](#hardware-utilization)
   - [Future prospects](#future-prospects)
     - [Desired Fixes](#desired-fixes)
     - [Desired Features](#desired-features)
@@ -700,6 +701,20 @@ We specified that the number of voices, voice types, and individual ADSR values 
 Unused voice types are not generated, and different config files can be supplied to change the number of voices, voice types, and individual ADSR values. As a true hardware generator, the synthesizer can be configured to generate only the necessary hardware for the specified voices and their parameters, optimizing resource usage on the FPGA.
 ### Presets Mapping
 The presets can be mapped to switches, allowing the user to select different envelope settings by toggling the switches. This is constrained by the size of the FPGA board since different presets will require different amounts of hardware resources. The synthesizer can be designed to accommodate a limited number of presets based on the available resources, and the user can select from the available presets using the switches on the FPGA board.
+
+## Hardware Utilization
+
+| Resource | Utilization | Available | Utilization % |
+| -------- | ----------- | --------- | ------------- |
+| LUT      | 5043        | 63400     | 7.95          |
+| FF       | 1211        | 126800    | 0.96          |
+| BRAM     | 5.5         | 135       | 4.07          |
+| DSP      | 16          | 240       | 6.67          |
+| IO       | 27          | 210       | 12.86         |
+| BUFG     | 2           | 32        | 6.25          |
+| MMCM     | 1           | 6         | 16.67         |
+
+
 
 ## Future prospects
 
