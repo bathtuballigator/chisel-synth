@@ -8,6 +8,10 @@ jedi
 kiwisolver
 matplotlib
 matplotlib-inline
+python-rtmidi
+pyserial
+pynput
+mido
 numpy
 packaging
 parso
