@@ -1,3 +1,4 @@
+.fftVenv
 vivado/*
 !vivado/create_project.tcl
 !vivado/create_polyphony_project.tcl
