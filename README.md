@@ -14,10 +14,9 @@
 > It contains +137 lines.
 
 ## Description
-This project will use chisel generators, combined with a human-writeable config file
-- to generate a customizable synthesizer on an FPGA board
+This project will use chisel generators, combined with a human-writeable config file, to generate a customizable synthesizer on an FPGA board.
 
-The synthesizer will have a maximum of 3 voices. Which can be:
+The synthesizer will have a maximum of 3 voices, which can be:
 1. sine
 2. square
 3. sawtooth
@@ -32,7 +31,7 @@ It can be played live with a MIDI controller by connecting the FPGA to a compute
 ## Setup
 
 ![image](docs/setup.drawio.svg)
-
+<!-- think about tenses -->
 0. RTL code has been generated from a specific config file and synthesized onto the FPGA
 1. Midi input is going into the PC through UART
    - It is possible to send PC keystrokes as Midi instead
@@ -77,11 +76,6 @@ It can be played live with a MIDI controller by connecting the FPGA to a compute
     - [Sawtooth Wave](#sawtooth-wave)
     - [Sine Wave](#sine-wave)
   - [PWM Generator Implementation](#pwm-generator-implementation)
-  - [Original Design Proposal](#original-design-proposal)
-    - [Different Voices](#different-voices)
-    - [Configurable Voices and Envelope Presets](#configurable-voices-and-envelope-presets)
-    - [Selective Voice Generation](#selective-voice-generation)
-    - [Presets Mapping](#presets-mapping)
   - [Nexys DDR4 Audio Output Specs](#nexys-ddr4-audio-output-specs)
   - [Midi](#midi)
     - [Channel Messages](#channel-messages)
@@ -94,7 +88,17 @@ It can be played live with a MIDI controller by connecting the FPGA to a compute
   - [Polyphony](#polyphony)
   - [Testing](#testing)
 - [Software Modeling](#software-modeling)
+  - [Scala Simulation](#scala-simulation)
+  - [Analysis In Python](#analysis-in-python)
+    - [Signal Generation](#signal-generation)
+    - [FFT](#fft)
+    - [Comparison](#comparison)
 - [Discussion](#discussion)
+  - [Original Design Proposal](#original-design-proposal)
+    - [Different Voices](#different-voices)
+    - [Configurable Voices and Envelope Presets](#configurable-voices-and-envelope-presets)
+    - [Selective Voice Generation](#selective-voice-generation)
+    - [Presets Mapping](#presets-mapping)
   - [Future prospects](#future-prospects)
     - [Desired Fixes](#desired-fixes)
     - [Desired Features](#desired-features)
