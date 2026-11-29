@@ -704,6 +704,8 @@ The presets can be mapped to switches, allowing the user to select different env
 
 ## Hardware Utilization
 
+From synthesizing the `generated/bass.sv` onto Nexys4 DDR.
+
 | Resource | Utilization | Available | Utilization % |
 | -------- | ----------- | --------- | ------------- |
 | LUT      | 5043        | 63400     | 7.95          |
