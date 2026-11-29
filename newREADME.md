@@ -363,7 +363,7 @@ endmodule
 
 ## Midi
 
-Midi is a standard for musical interfaces.
+Midi is a standard for musical interfaces[^midiSpec].
 
 Midi is sent as a byte. With two types
 ```
