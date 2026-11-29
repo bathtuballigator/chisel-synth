@@ -3,12 +3,14 @@
 
 ## Contributors
 
-- Lubaba Fairuz (s235484)
-- Nafissatou Wassa (s235477)
-- Zyra Martin (s241487)
-- Rose Timlin (s260105)
-- Lasse Nørbjerg (253860)
+- Lubaba Fairuz (s235484) (`Luba0014` and `s235484`)
+- Nafissatou Wassa (s235477) (`nafissa21`)
+- Zyra Martin (s241487) (`zmartin96`)
+- Rose Timlin (s260105) (`bathtuballigator`)
+- Lasse Nørbjerg (253860) (`lassenorbjerg`)
 
+> [!note] Pull request [#46](https://github.com/bathtuballigator/chisel-synth/pull/46/changes) was implemented by `nafissa21` but git was set up for a wrong email. The commit is therefore not attributed to her. 
+> It contains +137 lines.
 
 ## Description
 This project will use chisel generators, combined with a human-writeable config file
