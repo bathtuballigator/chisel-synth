@@ -413,16 +413,6 @@ The sine wave oscillator uses a lookup table to map the phase accumulator to the
 The PWM generator takes the summed output of multiple oscillators and generates a PWM signal based on the normalized value of the summed samples. The summed samples are first converted from signed to unsigned by adding a constant offset. The PWM duty cycle is then calculated based on the normalized value, and a counter is used to generate the PWM output. The PWM output is a single bit that is set high or low based on an input signal. The PWM accounts for the number of voices (oscillators) by normalizing the summed samples to ensure that the output remains within the expected range. Since the number of voices is constant after elaboration, normalization can occur without dividing in hardware. The PWM output is high when the counter is less than the calculated duty cycle and low otherwise, creating a pulse-width modulated signal that represents the combined output of the oscillators.
 
 
-## Original Design Proposal
-### Different Voices
-We successfully implemented different oscillator types (sine, square, sawtooth, triangle) as separate classes that extend a base oscillator class. Each oscillator type generates its respective waveform based on the phase accumulator and the specified amplitude and sample width. The oscillators can be instantiated and used in a synthesizer module to produce audio signals.
-### Configurable Voices and Envelope Presets
-We specified that the number of voices, voice types, and individual ADSR values will be read from a config file. This was implemented via an Env object that reads the config file and generates the appropriate number of voices with their respective parameters during elaboration. The voices can be configured to use different oscillator types and ADSR envelope settings based on the provided configuration.
-### Selective Voice Generation
-Unused voice types are not generated, and different config files can be supplied to change the number of voices, voice types, and individual ADSR values. As a true hardware generator, the synthesizer can be configured to generate only the necessary hardware for the specified voices and their parameters, optimizing resource usage on the FPGA.
-### Presets Mapping
-The presets can be mapped to switches, allowing the user to select different envelope settings by toggling the switches. This is constrained by the size of the FPGA board since different presets will require different amounts of hardware resources. The synthesizer can be designed to accommodate a limited number of presets based on the available resources, and the user can select from the available presets using the switches on the FPGA board.
-
 
 ## Nexys DDR4 Audio Output Specs
 
@@ -640,6 +630,16 @@ Checks that multiple voices mix correctly and that different sample levels
 produce the expected PWM duty cycle.
 
 # Discussion
+
+## Original Design Proposal
+### Different Voices
+We successfully implemented different oscillator types (sine, square, sawtooth, triangle) as separate classes that extend a base oscillator class. Each oscillator type generates its respective waveform based on the phase accumulator and the specified amplitude and sample width. The oscillators can be instantiated and used in a synthesizer module to produce audio signals.
+### Configurable Voices and Envelope Presets
+We specified that the number of voices, voice types, and individual ADSR values will be read from a config file. This was implemented via an Env object that reads the config file and generates the appropriate number of voices with their respective parameters during elaboration. The voices can be configured to use different oscillator types and ADSR envelope settings based on the provided configuration.
+### Selective Voice Generation
+Unused voice types are not generated, and different config files can be supplied to change the number of voices, voice types, and individual ADSR values. As a true hardware generator, the synthesizer can be configured to generate only the necessary hardware for the specified voices and their parameters, optimizing resource usage on the FPGA.
+### Presets Mapping
+The presets can be mapped to switches, allowing the user to select different envelope settings by toggling the switches. This is constrained by the size of the FPGA board since different presets will require different amounts of hardware resources. The synthesizer can be designed to accommodate a limited number of presets based on the available resources, and the user can select from the available presets using the switches on the FPGA board.
 
 ## Future prospects
 
