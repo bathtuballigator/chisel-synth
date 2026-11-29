@@ -8,7 +8,7 @@ loud it is at each moment.
 
 ### The four settings
 
-![A note's volume curve (envelope) and the oscillator wave multiplied by it](docs/adsr_envelope.png)[^envelopeImg]
+![A note's volume curve (envelope)](docs/adsr_envelope.png)[^envelopeImg]
 
 The envelope is called **ADSR** after its four settings:
 
