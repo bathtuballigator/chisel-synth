@@ -152,17 +152,21 @@ class OscillatorWaveformSpec extends AnyFlatSpec with ChiselScalatestTester {
   behavior of "sine lookup table"
 
   it should "use high phase bits when the accumulator is wider than the lookup table" in {
-    // Twelve phase bits and a 1024-entry table: phases 0 through 3 share entry 0.
-    test(new SineOscillator(127, 8, 12)) { dut =>
+    val phaseWid=12
+    val tableWid=5
+    val tableSze=1<<tableWid
+    val phasesPerEntry=1<<(phaseWid-tableWid)
+    val startPhase=tableSze/8*phasesPerEntry
+    test(new SineOscillator(127, 8, phaseWid)) { dut =>
       dut.io.increment.poke(1.U)
       dut.reset.poke(true.B)
       dut.clock.step()
       dut.reset.poke(false.B)
-      dut.clock.step(4 * 128)
-      for (phase <- 4 * 128 until 4 * 128 + 8) {
-        // Ideal sine with phase truncated to the table's 1024 positions.
-        val position = phase / 4
-        val ideal = 127 * math.sin(2 * math.Pi * position / 1024)
+      dut.clock.step(startPhase)
+      for (phase <- startPhase until startPhase + 8) {
+        // Ideal sine with phase truncated to the table's positions.
+        val position = phase / phasesPerEntry
+        val ideal = 127 * math.sin(2 * math.Pi * position / tableSze)
         val actual = dut.io.sample.peek().litValue.toInt
         assert(math.abs(actual - ideal) < 1.0,
           s"phase=$phase: sample=$actual, ideal=$ideal")
