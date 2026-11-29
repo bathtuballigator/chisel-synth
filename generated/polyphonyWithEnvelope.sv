@@ -52,1079 +52,1095 @@
 
 // external module Nexys4Clock
 
-module ClockResetSynchronizer(	// \\src\\main\\scala\\NEXYS4Wrapper.scala:88:7
-  input  clock,	// \\src\\main\\scala\\NEXYS4Wrapper.scala:89:17
-         request,	// \\src\\main\\scala\\NEXYS4Wrapper.scala:90:19
-  output coreReset	// \\src\\main\\scala\\NEXYS4Wrapper.scala:91:21
+module ClockResetSynchronizer(	// \\src\\main\\scala\\NEXYS4Wrapper.scala:91:7
+  input  clock,	// \\src\\main\\scala\\NEXYS4Wrapper.scala:92:17
+         request,	// \\src\\main\\scala\\NEXYS4Wrapper.scala:93:19
+  output coreReset	// \\src\\main\\scala\\NEXYS4Wrapper.scala:94:21
 );
 
-  reg first;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:93:24
-  reg second;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:94:25
-  always @(posedge clock or posedge request) begin	// \\src\\main\\scala\\NEXYS4Wrapper.scala:89:17
-    if (request) begin	// \\src\\main\\scala\\NEXYS4Wrapper.scala:89:17
-      first <= 1'h1;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:88:7, :93:24
-      second <= 1'h1;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:88:7, :94:25
+  reg first;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:96:24
+  reg second;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:97:25
+  always @(posedge clock or posedge request) begin	// \\src\\main\\scala\\NEXYS4Wrapper.scala:92:17
+    if (request) begin	// \\src\\main\\scala\\NEXYS4Wrapper.scala:92:17
+      first <= 1'h1;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:91:7, :96:24
+      second <= 1'h1;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:91:7, :97:25
     end
-    else begin	// \\src\\main\\scala\\NEXYS4Wrapper.scala:89:17
-      first <= 1'h0;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:88:7, :93:24
-      second <= first;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:93:24, :94:25
+    else begin	// \\src\\main\\scala\\NEXYS4Wrapper.scala:92:17
+      first <= 1'h0;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:91:7, :96:24
+      second <= first;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:96:24, :97:25
     end
   end // always @(posedge, posedge)
-  `ifdef ENABLE_INITIAL_REG_	// \\src\\main\\scala\\NEXYS4Wrapper.scala:88:7
-    `ifdef FIRRTL_BEFORE_INITIAL	// \\src\\main\\scala\\NEXYS4Wrapper.scala:88:7
-      `FIRRTL_BEFORE_INITIAL	// \\src\\main\\scala\\NEXYS4Wrapper.scala:88:7
+  `ifdef ENABLE_INITIAL_REG_	// \\src\\main\\scala\\NEXYS4Wrapper.scala:91:7
+    `ifdef FIRRTL_BEFORE_INITIAL	// \\src\\main\\scala\\NEXYS4Wrapper.scala:91:7
+      `FIRRTL_BEFORE_INITIAL	// \\src\\main\\scala\\NEXYS4Wrapper.scala:91:7
     `endif // FIRRTL_BEFORE_INITIAL
-    initial begin	// \\src\\main\\scala\\NEXYS4Wrapper.scala:88:7
-      automatic logic [31:0] _RANDOM[0:0];	// \\src\\main\\scala\\NEXYS4Wrapper.scala:88:7
-      `ifdef INIT_RANDOM_PROLOG_	// \\src\\main\\scala\\NEXYS4Wrapper.scala:88:7
-        `INIT_RANDOM_PROLOG_	// \\src\\main\\scala\\NEXYS4Wrapper.scala:88:7
+    initial begin	// \\src\\main\\scala\\NEXYS4Wrapper.scala:91:7
+      automatic logic [31:0] _RANDOM[0:0];	// \\src\\main\\scala\\NEXYS4Wrapper.scala:91:7
+      `ifdef INIT_RANDOM_PROLOG_	// \\src\\main\\scala\\NEXYS4Wrapper.scala:91:7
+        `INIT_RANDOM_PROLOG_	// \\src\\main\\scala\\NEXYS4Wrapper.scala:91:7
       `endif // INIT_RANDOM_PROLOG_
-      `ifdef RANDOMIZE_REG_INIT	// \\src\\main\\scala\\NEXYS4Wrapper.scala:88:7
-        _RANDOM[/*Zero width*/ 1'b0] = `RANDOM;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:88:7
-        first = _RANDOM[/*Zero width*/ 1'b0][0];	// \\src\\main\\scala\\NEXYS4Wrapper.scala:88:7, :93:24
-        second = _RANDOM[/*Zero width*/ 1'b0][1];	// \\src\\main\\scala\\NEXYS4Wrapper.scala:88:7, :93:24, :94:25
+      `ifdef RANDOMIZE_REG_INIT	// \\src\\main\\scala\\NEXYS4Wrapper.scala:91:7
+        _RANDOM[/*Zero width*/ 1'b0] = `RANDOM;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:91:7
+        first = _RANDOM[/*Zero width*/ 1'b0][0];	// \\src\\main\\scala\\NEXYS4Wrapper.scala:91:7, :96:24
+        second = _RANDOM[/*Zero width*/ 1'b0][1];	// \\src\\main\\scala\\NEXYS4Wrapper.scala:91:7, :96:24, :97:25
       `endif // RANDOMIZE_REG_INIT
-      if (request) begin	// \\src\\main\\scala\\NEXYS4Wrapper.scala:88:7
-        first = 1'h1;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:88:7, :93:24
-        second = 1'h1;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:88:7, :94:25
+      if (request) begin	// \\src\\main\\scala\\NEXYS4Wrapper.scala:91:7
+        first = 1'h1;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:91:7, :96:24
+        second = 1'h1;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:91:7, :97:25
       end
     end // initial
-    `ifdef FIRRTL_AFTER_INITIAL	// \\src\\main\\scala\\NEXYS4Wrapper.scala:88:7
-      `FIRRTL_AFTER_INITIAL	// \\src\\main\\scala\\NEXYS4Wrapper.scala:88:7
+    `ifdef FIRRTL_AFTER_INITIAL	// \\src\\main\\scala\\NEXYS4Wrapper.scala:91:7
+      `FIRRTL_AFTER_INITIAL	// \\src\\main\\scala\\NEXYS4Wrapper.scala:91:7
     `endif // FIRRTL_AFTER_INITIAL
   `endif // ENABLE_INITIAL_REG_
-  assign coreReset = second;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:88:7, :94:25
+  assign coreReset = second;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:91:7, :97:25
 endmodule
 
-module UartRx(	// \\src\\main\\scala\\MidiUart.scala:16:7
-  input        clock,	// \\src\\main\\scala\\MidiUart.scala:16:7
-               reset,	// \\src\\main\\scala\\MidiUart.scala:16:7
-               io_rxd,	// \\src\\main\\scala\\MidiUart.scala:17:14
-  output       io_channel_valid,	// \\src\\main\\scala\\MidiUart.scala:17:14
-  output [7:0] io_channel_bits	// \\src\\main\\scala\\MidiUart.scala:17:14
+module UartRx(	// \\src\\main\\scala\\UartRx.scala:14:7
+  input        clock,	// \\src\\main\\scala\\UartRx.scala:14:7
+               reset,	// \\src\\main\\scala\\UartRx.scala:14:7
+               io_rxd,	// \\src\\main\\scala\\UartRx.scala:15:14
+  output       io_channel_valid,	// \\src\\main\\scala\\UartRx.scala:15:14
+  output [7:0] io_channel_bits	// \\src\\main\\scala\\UartRx.scala:15:14
 );
 
-  reg        rxReg_REG;	// \\src\\main\\scala\\MidiUart.scala:26:30
-  reg        rxReg;	// \\src\\main\\scala\\MidiUart.scala:26:22
-  reg        falling_REG;	// \\src\\main\\scala\\MidiUart.scala:27:35
-  reg [7:0]  shiftReg;	// \\src\\main\\scala\\MidiUart.scala:29:25
-  reg [19:0] cntReg;	// \\src\\main\\scala\\MidiUart.scala:30:23
-  reg [3:0]  bitsReg;	// \\src\\main\\scala\\MidiUart.scala:31:24
-  reg        valReg;	// \\src\\main\\scala\\MidiUart.scala:32:23
-  reg        checkingStart;	// \\src\\main\\scala\\MidiUart.scala:33:30
-  always @(posedge clock) begin	// \\src\\main\\scala\\MidiUart.scala:16:7
-    if (reset) begin	// \\src\\main\\scala\\MidiUart.scala:16:7
-      rxReg_REG <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:16:7, :26:30
-      rxReg <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:16:7, :26:22
-      shiftReg <= 8'h0;	// \\src\\main\\scala\\MidiUart.scala:29:25
-      cntReg <= 20'hD8;	// \\src\\main\\scala\\MidiUart.scala:30:23
-      bitsReg <= 4'h0;	// \\src\\main\\scala\\MidiUart.scala:31:24
-      valReg <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:16:7, :32:23
-      checkingStart <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:16:7, :33:30
+  reg        rxReg_REG;	// \\src\\main\\scala\\UartRx.scala:25:30
+  reg        rxReg;	// \\src\\main\\scala\\UartRx.scala:25:22
+  reg        falling_REG;	// \\src\\main\\scala\\UartRx.scala:26:35
+  reg [7:0]  shiftReg;	// \\src\\main\\scala\\UartRx.scala:28:25
+  reg [19:0] cntReg;	// \\src\\main\\scala\\UartRx.scala:29:23
+  reg [3:0]  bitsReg;	// \\src\\main\\scala\\UartRx.scala:30:24
+  reg        valReg;	// \\src\\main\\scala\\UartRx.scala:31:23
+  reg        checkingStart;	// \\src\\main\\scala\\UartRx.scala:32:30
+  always @(posedge clock) begin	// \\src\\main\\scala\\UartRx.scala:14:7
+    if (reset) begin	// \\src\\main\\scala\\UartRx.scala:14:7
+      rxReg_REG <= 1'h0;	// \\src\\main\\scala\\UartRx.scala:14:7, :25:30
+      rxReg <= 1'h0;	// \\src\\main\\scala\\UartRx.scala:14:7, :25:22
+      shiftReg <= 8'h0;	// \\src\\main\\scala\\UartRx.scala:28:25
+      cntReg <= 20'hD8;	// \\src\\main\\scala\\UartRx.scala:29:23
+      bitsReg <= 4'h0;	// \\src\\main\\scala\\UartRx.scala:30:24
+      valReg <= 1'h0;	// \\src\\main\\scala\\UartRx.scala:14:7, :31:23
+      checkingStart <= 1'h0;	// \\src\\main\\scala\\UartRx.scala:14:7, :32:30
     end
-    else begin	// \\src\\main\\scala\\MidiUart.scala:16:7
-      automatic logic _GEN;	// \\src\\main\\scala\\MidiUart.scala:29:25, :35:24, :37:29, :45:31
-      _GEN = (|cntReg) | checkingStart;	// \\src\\main\\scala\\MidiUart.scala:29:25, :30:23, :33:30, :35:{15,24}, :37:29, :45:31
-      rxReg_REG <= io_rxd;	// \\src\\main\\scala\\MidiUart.scala:26:30
-      rxReg <= rxReg_REG;	// \\src\\main\\scala\\MidiUart.scala:26:{22,30}
-      if (_GEN | ~(|bitsReg)) begin	// \\src\\main\\scala\\MidiUart.scala:29:25, :31:24, :35:24, :37:29, :45:{22,31}
+    else begin	// \\src\\main\\scala\\UartRx.scala:14:7
+      automatic logic _GEN;	// \\src\\main\\scala\\UartRx.scala:28:25, :34:24, :36:29, :44:31
+      _GEN = (|cntReg) | checkingStart;	// \\src\\main\\scala\\UartRx.scala:28:25, :29:23, :32:30, :34:{15,24}, :36:29, :44:31
+      rxReg_REG <= io_rxd;	// \\src\\main\\scala\\UartRx.scala:25:30
+      rxReg <= rxReg_REG;	// \\src\\main\\scala\\UartRx.scala:25:{22,30}
+      if (_GEN | ~(|bitsReg)) begin	// \\src\\main\\scala\\UartRx.scala:28:25, :30:24, :34:24, :36:29, :44:{22,31}
       end
-      else	// \\src\\main\\scala\\MidiUart.scala:29:25, :35:24, :37:29, :45:31
-        shiftReg <= {rxReg, shiftReg[7:1]};	// \\src\\main\\scala\\MidiUart.scala:26:22, :29:25, :47:{20,37}
-      if (|cntReg)	// \\src\\main\\scala\\MidiUart.scala:30:23, :35:15
-        cntReg <= cntReg - 20'h1;	// \\src\\main\\scala\\MidiUart.scala:30:23, :36:22
-      else begin	// \\src\\main\\scala\\MidiUart.scala:35:15
-        automatic logic falling;	// \\src\\main\\scala\\MidiUart.scala:27:24
-        falling = ~rxReg & falling_REG;	// \\src\\main\\scala\\MidiUart.scala:26:22, :27:{17,24,35}
-        if (checkingStart) begin	// \\src\\main\\scala\\MidiUart.scala:33:30
-          if (rxReg) begin	// \\src\\main\\scala\\MidiUart.scala:26:22
+      else	// \\src\\main\\scala\\UartRx.scala:28:25, :34:24, :36:29, :44:31
+        shiftReg <= {rxReg, shiftReg[7:1]};	// \\src\\main\\scala\\UartRx.scala:25:22, :28:25, :46:{20,37}
+      if (|cntReg)	// \\src\\main\\scala\\UartRx.scala:29:23, :34:15
+        cntReg <= cntReg - 20'h1;	// \\src\\main\\scala\\UartRx.scala:29:23, :35:22
+      else begin	// \\src\\main\\scala\\UartRx.scala:34:15
+        automatic logic falling;	// \\src\\main\\scala\\UartRx.scala:26:24
+        falling = ~rxReg & falling_REG;	// \\src\\main\\scala\\UartRx.scala:25:22, :26:{17,24,35}
+        if (checkingStart) begin	// \\src\\main\\scala\\UartRx.scala:32:30
+          if (rxReg) begin	// \\src\\main\\scala\\UartRx.scala:25:22
           end
-          else begin	// \\src\\main\\scala\\MidiUart.scala:26:22
-            cntReg <= 20'hD8;	// \\src\\main\\scala\\MidiUart.scala:30:23
-            bitsReg <= 4'h8;	// \\src\\main\\scala\\MidiUart.scala:31:24, :43:15
+          else begin	// \\src\\main\\scala\\UartRx.scala:25:22
+            cntReg <= 20'hD8;	// \\src\\main\\scala\\UartRx.scala:29:23
+            bitsReg <= 4'h8;	// \\src\\main\\scala\\UartRx.scala:30:24, :42:15
           end
         end
-        else if (|bitsReg) begin	// \\src\\main\\scala\\MidiUart.scala:31:24, :45:22
-          cntReg <= 20'hD8;	// \\src\\main\\scala\\MidiUart.scala:30:23
-          bitsReg <= bitsReg - 4'h1;	// \\src\\main\\scala\\MidiUart.scala:31:24, :48:24
+        else if (|bitsReg) begin	// \\src\\main\\scala\\UartRx.scala:30:24, :44:22
+          cntReg <= 20'hD8;	// \\src\\main\\scala\\UartRx.scala:29:23
+          bitsReg <= bitsReg - 4'h1;	// \\src\\main\\scala\\UartRx.scala:30:24, :47:24
         end
-        else if (falling)	// \\src\\main\\scala\\MidiUart.scala:27:24
-          cntReg <= 20'h6B;	// \\src\\main\\scala\\MidiUart.scala:30:23, :56:14
-        checkingStart <= ~checkingStart & (~(|bitsReg) & falling | checkingStart);	// \\src\\main\\scala\\MidiUart.scala:27:24, :29:25, :31:24, :33:30, :35:24, :37:29, :40:19, :45:{22,31}, :53:23
+        else if (falling)	// \\src\\main\\scala\\UartRx.scala:26:24
+          cntReg <= 20'h6B;	// \\src\\main\\scala\\UartRx.scala:29:23, :55:14
+        checkingStart <= ~checkingStart & (~(|bitsReg) & falling | checkingStart);	// \\src\\main\\scala\\UartRx.scala:26:24, :28:25, :30:24, :32:30, :34:24, :36:29, :39:19, :44:{22,31}, :52:23
       end
-      valReg <= ~valReg & (~_GEN & (|bitsReg) & bitsReg == 4'h1 | valReg);	// \\src\\main\\scala\\MidiUart.scala:29:25, :31:24, :32:23, :35:24, :37:29, :45:{22,31}, :50:18, :65:36, :66:12
+      valReg <= ~valReg & (~_GEN & (|bitsReg) & bitsReg == 4'h1 | valReg);	// \\src\\main\\scala\\UartRx.scala:28:25, :30:24, :31:23, :34:24, :36:29, :44:{22,31}, :49:18, :64:36, :65:12
     end
-    falling_REG <= rxReg;	// \\src\\main\\scala\\MidiUart.scala:26:22, :27:35
+    falling_REG <= rxReg;	// \\src\\main\\scala\\UartRx.scala:25:22, :26:35
   end // always @(posedge)
-  `ifdef ENABLE_INITIAL_REG_	// \\src\\main\\scala\\MidiUart.scala:16:7
-    `ifdef FIRRTL_BEFORE_INITIAL	// \\src\\main\\scala\\MidiUart.scala:16:7
-      `FIRRTL_BEFORE_INITIAL	// \\src\\main\\scala\\MidiUart.scala:16:7
+  `ifdef ENABLE_INITIAL_REG_	// \\src\\main\\scala\\UartRx.scala:14:7
+    `ifdef FIRRTL_BEFORE_INITIAL	// \\src\\main\\scala\\UartRx.scala:14:7
+      `FIRRTL_BEFORE_INITIAL	// \\src\\main\\scala\\UartRx.scala:14:7
     `endif // FIRRTL_BEFORE_INITIAL
-    initial begin	// \\src\\main\\scala\\MidiUart.scala:16:7
-      automatic logic [31:0] _RANDOM[0:1];	// \\src\\main\\scala\\MidiUart.scala:16:7
-      `ifdef INIT_RANDOM_PROLOG_	// \\src\\main\\scala\\MidiUart.scala:16:7
-        `INIT_RANDOM_PROLOG_	// \\src\\main\\scala\\MidiUart.scala:16:7
+    initial begin	// \\src\\main\\scala\\UartRx.scala:14:7
+      automatic logic [31:0] _RANDOM[0:1];	// \\src\\main\\scala\\UartRx.scala:14:7
+      `ifdef INIT_RANDOM_PROLOG_	// \\src\\main\\scala\\UartRx.scala:14:7
+        `INIT_RANDOM_PROLOG_	// \\src\\main\\scala\\UartRx.scala:14:7
       `endif // INIT_RANDOM_PROLOG_
-      `ifdef RANDOMIZE_REG_INIT	// \\src\\main\\scala\\MidiUart.scala:16:7
+      `ifdef RANDOMIZE_REG_INIT	// \\src\\main\\scala\\UartRx.scala:14:7
         for (logic [1:0] i = 2'h0; i < 2'h2; i += 2'h1) begin
-          _RANDOM[i[0]] = `RANDOM;	// \\src\\main\\scala\\MidiUart.scala:16:7
-        end	// \\src\\main\\scala\\MidiUart.scala:16:7
-        rxReg_REG = _RANDOM[1'h0][0];	// \\src\\main\\scala\\MidiUart.scala:16:7, :26:30
-        rxReg = _RANDOM[1'h0][1];	// \\src\\main\\scala\\MidiUart.scala:16:7, :26:{22,30}
-        falling_REG = _RANDOM[1'h0][2];	// \\src\\main\\scala\\MidiUart.scala:16:7, :26:30, :27:35
-        shiftReg = _RANDOM[1'h0][10:3];	// \\src\\main\\scala\\MidiUart.scala:16:7, :26:30, :29:25
-        cntReg = _RANDOM[1'h0][30:11];	// \\src\\main\\scala\\MidiUart.scala:16:7, :26:30, :30:23
-        bitsReg = {_RANDOM[1'h0][31], _RANDOM[1'h1][2:0]};	// \\src\\main\\scala\\MidiUart.scala:16:7, :26:30, :31:24
-        valReg = _RANDOM[1'h1][3];	// \\src\\main\\scala\\MidiUart.scala:16:7, :31:24, :32:23
-        checkingStart = _RANDOM[1'h1][4];	// \\src\\main\\scala\\MidiUart.scala:16:7, :31:24, :33:30
+          _RANDOM[i[0]] = `RANDOM;	// \\src\\main\\scala\\UartRx.scala:14:7
+        end	// \\src\\main\\scala\\UartRx.scala:14:7
+        rxReg_REG = _RANDOM[1'h0][0];	// \\src\\main\\scala\\UartRx.scala:14:7, :25:30
+        rxReg = _RANDOM[1'h0][1];	// \\src\\main\\scala\\UartRx.scala:14:7, :25:{22,30}
+        falling_REG = _RANDOM[1'h0][2];	// \\src\\main\\scala\\UartRx.scala:14:7, :25:30, :26:35
+        shiftReg = _RANDOM[1'h0][10:3];	// \\src\\main\\scala\\UartRx.scala:14:7, :25:30, :28:25
+        cntReg = _RANDOM[1'h0][30:11];	// \\src\\main\\scala\\UartRx.scala:14:7, :25:30, :29:23
+        bitsReg = {_RANDOM[1'h0][31], _RANDOM[1'h1][2:0]};	// \\src\\main\\scala\\UartRx.scala:14:7, :25:30, :30:24
+        valReg = _RANDOM[1'h1][3];	// \\src\\main\\scala\\UartRx.scala:14:7, :30:24, :31:23
+        checkingStart = _RANDOM[1'h1][4];	// \\src\\main\\scala\\UartRx.scala:14:7, :30:24, :32:30
       `endif // RANDOMIZE_REG_INIT
     end // initial
-    `ifdef FIRRTL_AFTER_INITIAL	// \\src\\main\\scala\\MidiUart.scala:16:7
-      `FIRRTL_AFTER_INITIAL	// \\src\\main\\scala\\MidiUart.scala:16:7
+    `ifdef FIRRTL_AFTER_INITIAL	// \\src\\main\\scala\\UartRx.scala:14:7
+      `FIRRTL_AFTER_INITIAL	// \\src\\main\\scala\\UartRx.scala:14:7
     `endif // FIRRTL_AFTER_INITIAL
   `endif // ENABLE_INITIAL_REG_
-  assign io_channel_valid = valReg;	// \\src\\main\\scala\\MidiUart.scala:16:7, :32:23
-  assign io_channel_bits = shiftReg;	// \\src\\main\\scala\\MidiUart.scala:16:7, :29:25
+  assign io_channel_valid = valReg;	// \\src\\main\\scala\\UartRx.scala:14:7, :31:23
+  assign io_channel_bits = shiftReg;	// \\src\\main\\scala\\UartRx.scala:14:7, :28:25
 endmodule
 
-module MidiParser(	// \\src\\main\\scala\\MidiUart.scala:85:7
-  input        clock,	// \\src\\main\\scala\\MidiUart.scala:85:7
-               reset,	// \\src\\main\\scala\\MidiUart.scala:85:7
-               io_in_valid,	// \\src\\main\\scala\\MidiUart.scala:86:14
-  input  [7:0] io_in_bits,	// \\src\\main\\scala\\MidiUart.scala:86:14
-  output       io_msg_valid,	// \\src\\main\\scala\\MidiUart.scala:86:14
-  output [7:0] io_msg_bits_status,	// \\src\\main\\scala\\MidiUart.scala:86:14
-  output [6:0] io_msg_bits_data1,	// \\src\\main\\scala\\MidiUart.scala:86:14
-               io_msg_bits_data2	// \\src\\main\\scala\\MidiUart.scala:86:14
+module MidiParser(	// \\src\\main\\scala\\MidiUart.scala:56:7
+  input        clock,	// \\src\\main\\scala\\MidiUart.scala:56:7
+               reset,	// \\src\\main\\scala\\MidiUart.scala:56:7
+               io_in_valid,	// \\src\\main\\scala\\MidiUart.scala:57:14
+  input  [7:0] io_in_bits,	// \\src\\main\\scala\\MidiUart.scala:57:14
+  output       io_msg_valid,	// \\src\\main\\scala\\MidiUart.scala:57:14
+  output [2:0] io_msg_bits_status_status,	// \\src\\main\\scala\\MidiUart.scala:57:14
+  output [6:0] io_msg_bits_data1,	// \\src\\main\\scala\\MidiUart.scala:57:14
+               io_msg_bits_data2	// \\src\\main\\scala\\MidiUart.scala:57:14
 );
 
-  reg [7:0] status;	// \\src\\main\\scala\\MidiUart.scala:92:23
-  reg [6:0] d1;	// \\src\\main\\scala\\MidiUart.scala:93:15
-  reg       haveD1;	// \\src\\main\\scala\\MidiUart.scala:94:23
-  reg       outValid;	// \\src\\main\\scala\\MidiUart.scala:95:25
-  reg [7:0] outMsg_status;	// \\src\\main\\scala\\MidiUart.scala:96:19
-  reg [6:0] outMsg_data1;	// \\src\\main\\scala\\MidiUart.scala:96:19
-  reg [6:0] outMsg_data2;	// \\src\\main\\scala\\MidiUart.scala:96:19
-  always @(posedge clock) begin	// \\src\\main\\scala\\MidiUart.scala:85:7
-    automatic logic _GEN;	// \\src\\main\\scala\\MidiUart.scala:109:12
-    automatic logic _GEN_0;	// \\src\\main\\scala\\MidiUart.scala:103:18
-    automatic logic _GEN_1;	// \\src\\main\\scala\\MidiUart.scala:93:15, :109:23, :111:22, :116:32
-    _GEN = io_in_bits > 8'hF7;	// \\src\\main\\scala\\MidiUart.scala:109:12
-    _GEN_0 = status[7:4] != 4'hC & status[7:4] != 4'hD;	// \\src\\main\\scala\\MidiUart.scala:92:23, :102:15, :103:{8,18,24}
-    _GEN_1 = _GEN | io_in_bits[7];	// \\src\\main\\scala\\MidiUart.scala:93:15, :109:{12,23}, :111:{17,22}, :116:32
-    if (reset) begin	// \\src\\main\\scala\\MidiUart.scala:85:7
-      status <= 8'h0;	// \\src\\main\\scala\\MidiUart.scala:92:23
-      haveD1 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:85:7, :94:23
-      outValid <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:85:7, :95:25
+  reg       statusReg_isStatus;	// \\src\\main\\scala\\MidiUart.scala:63:26
+  reg [2:0] statusReg_status;	// \\src\\main\\scala\\MidiUart.scala:63:26
+  reg [3:0] statusReg_channel;	// \\src\\main\\scala\\MidiUart.scala:63:26
+  reg [7:0] data1;	// \\src\\main\\scala\\MidiUart.scala:66:22
+  reg       hasData1;	// \\src\\main\\scala\\MidiUart.scala:67:25
+  reg [2:0] outMsg_status_status;	// \\src\\main\\scala\\MidiUart.scala:68:19
+  reg [6:0] outMsg_data1;	// \\src\\main\\scala\\MidiUart.scala:68:19
+  reg [6:0] outMsg_data2;	// \\src\\main\\scala\\MidiUart.scala:68:19
+  reg       outValid;	// \\src\\main\\scala\\MidiUart.scala:70:25
+  always @(posedge clock) begin	// \\src\\main\\scala\\MidiUart.scala:56:7
+    automatic logic       isSystem;	// \\src\\main\\scala\\MidiUart.scala:88:27
+    automatic logic       isSystemRealTime;	// \\src\\main\\scala\\MidiUart.scala:91:35
+    automatic logic [7:0] _GEN;	// \\src\\main\\scala\\MidiUart.scala:105:19
+    automatic logic       _GEN_0;	// \\src\\main\\scala\\MidiUart.scala:83:52
+    automatic logic       _GEN_1;	// \\src\\main\\scala\\MidiUart.scala:66:22, :94:28, :95:27, :106:9
+    automatic logic       _GEN_2;	// \\src\\main\\scala\\MidiUart.scala:107:27, :108:25, :112:31
+    isSystem = io_in_bits[7] & (&(io_in_bits[6:4]));	// \\src\\main\\scala\\MidiUart.scala:86:26, :87:35, :88:{27,46}
+    isSystemRealTime = isSystem & io_in_bits[3];	// \\src\\main\\scala\\MidiUart.scala:88:27, :89:37, :91:35
+    _GEN = {statusReg_isStatus, statusReg_status, statusReg_channel};	// \\src\\main\\scala\\MidiUart.scala:63:26, :105:19
+    _GEN_0 = statusReg_status[2:1] == 2'h2;	// \\src\\main\\scala\\MidiUart.scala:56:7, :63:26, :83:{45,52}
+    _GEN_1 = isSystemRealTime | io_in_bits[7];	// \\src\\main\\scala\\MidiUart.scala:66:22, :86:26, :91:35, :94:28, :95:27, :106:9
+    _GEN_2 = _GEN_0 | hasData1;	// \\src\\main\\scala\\MidiUart.scala:67:25, :83:52, :107:27, :108:25, :112:31
+    if (reset) begin	// \\src\\main\\scala\\MidiUart.scala:56:7
+      statusReg_isStatus <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:56:7, :63:26
+      statusReg_status <= 3'h0;	// \\src\\main\\scala\\MidiUart.scala:61:45, :63:26
+      statusReg_channel <= 4'h0;	// \\src\\main\\scala\\MidiUart.scala:61:45, :63:26
+      data1 <= 8'h0;	// \\src\\main\\scala\\MidiUart.scala:66:22
+      hasData1 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:56:7, :67:25
+      outValid <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:56:7, :70:25
     end
-    else begin	// \\src\\main\\scala\\MidiUart.scala:85:7
-      if (~io_in_valid | _GEN | ~(io_in_bits[7])) begin	// \\src\\main\\scala\\MidiUart.scala:92:23, :108:21, :109:{12,23}, :111:{17,22}
+    else begin	// \\src\\main\\scala\\MidiUart.scala:56:7
+      if (~io_in_valid | isSystemRealTime | ~(io_in_bits[7])) begin	// \\src\\main\\scala\\MidiUart.scala:63:26, :86:26, :91:35, :93:20, :94:28, :95:27
       end
-      else	// \\src\\main\\scala\\MidiUart.scala:92:23, :108:21, :109:23
-        status <= io_in_bits[7:4] != 4'hF ? io_in_bits : 8'h0;	// \\src\\main\\scala\\MidiUart.scala:92:23, :115:{20,23}
-      if (~io_in_valid | _GEN) begin	// \\src\\main\\scala\\MidiUart.scala:92:23, :94:23, :108:21, :109:{12,23}
+      else begin	// \\src\\main\\scala\\MidiUart.scala:63:26, :93:20, :94:28
+        automatic logic isSystemCommon;	// \\src\\main\\scala\\MidiUart.scala:90:33
+        isSystemCommon = isSystem & ~(io_in_bits[3]);	// \\src\\main\\scala\\MidiUart.scala:88:27, :89:37, :90:33
+        statusReg_isStatus <= ~isSystemCommon & io_in_bits[7];	// \\src\\main\\scala\\MidiUart.scala:63:26, :90:33, :97:30, :98:21, :101:{21,41}
+        statusReg_status <= isSystemCommon ? 3'h0 : io_in_bits[6:4];	// \\src\\main\\scala\\MidiUart.scala:61:45, :63:26, :90:33, :97:30, :98:21, :101:{21,41}
+        statusReg_channel <= isSystemCommon ? 4'h0 : io_in_bits[3:0];	// \\src\\main\\scala\\MidiUart.scala:61:45, :63:26, :90:33, :97:30, :98:21, :101:{21,41}
       end
-      else	// \\src\\main\\scala\\MidiUart.scala:94:23, :108:21, :109:23
-        haveD1 <= ~(io_in_bits[7]) & ((|status) & _GEN_0 ^ haveD1);	// \\src\\main\\scala\\MidiUart.scala:92:23, :94:23, :103:18, :109:23, :111:{17,22}, :112:14, :116:{23,32}, :117:35
-      outValid <= io_in_valid & ~_GEN_1 & (|status) & (~_GEN_0 | haveD1);	// \\src\\main\\scala\\MidiUart.scala:92:23, :93:15, :94:23, :95:25, :98:12, :103:18, :108:21, :109:23, :111:22, :116:{23,32}, :117:{12,35}, :121:18, :122:27
-    end
-    if (~io_in_valid | _GEN_1 | ~(|status) | ~_GEN_0 | haveD1) begin	// \\src\\main\\scala\\MidiUart.scala:92:23, :93:15, :94:23, :103:18, :108:21, :109:23, :111:22, :116:{23,32}, :117:35, :122:27
-    end
-    else	// \\src\\main\\scala\\MidiUart.scala:93:15, :108:21, :109:23
-      d1 <= io_in_bits[6:0];	// \\src\\main\\scala\\MidiUart.scala:93:15, :123:16
-    if (~io_in_valid | _GEN_1 | ~((|status) & (~_GEN_0 | haveD1))) begin	// \\src\\main\\scala\\MidiUart.scala:92:23, :93:15, :94:23, :96:19, :103:18, :108:21, :109:23, :111:22, :116:{23,32}, :117:35, :118:23, :122:27
-    end
-    else	// \\src\\main\\scala\\MidiUart.scala:96:19, :108:21, :109:23
-      outMsg_status <= status;	// \\src\\main\\scala\\MidiUart.scala:92:23, :96:19
-    if (~io_in_valid | _GEN_1 | ~(|status)) begin	// \\src\\main\\scala\\MidiUart.scala:92:23, :93:15, :96:19, :108:21, :109:23, :111:22, :116:{23,32}, :117:35
-    end
-    else if (_GEN_0) begin	// \\src\\main\\scala\\MidiUart.scala:103:18
-      if (haveD1) begin	// \\src\\main\\scala\\MidiUart.scala:94:23
-        outMsg_data1 <= d1;	// \\src\\main\\scala\\MidiUart.scala:93:15, :96:19
-        outMsg_data2 <= io_in_bits[6:0];	// \\src\\main\\scala\\MidiUart.scala:96:19, :128:26
+      if (~io_in_valid | _GEN_1 | ~(|_GEN) | _GEN_0 | hasData1) begin	// \\src\\main\\scala\\MidiUart.scala:63:26, :66:22, :67:25, :83:52, :93:20, :94:28, :95:27, :105:{19,26}, :106:9, :107:27
       end
+      else	// \\src\\main\\scala\\MidiUart.scala:66:22, :93:20, :94:28
+        data1 <= {1'h0, io_in_bits[6:0]};	// \\src\\main\\scala\\MidiUart.scala:56:7, :66:22, :113:{17,28}
+      if (~io_in_valid | isSystemRealTime) begin	// \\src\\main\\scala\\MidiUart.scala:63:26, :67:25, :91:35, :93:20, :94:28
+      end
+      else	// \\src\\main\\scala\\MidiUart.scala:67:25, :93:20, :94:28
+        hasData1 <= ~(io_in_bits[7]) & ((|_GEN) & ~_GEN_0 ^ hasData1);	// \\src\\main\\scala\\MidiUart.scala:63:26, :67:25, :83:52, :86:26, :94:28, :95:27, :96:18, :105:{19,26}, :106:9, :107:27, :112:31
+      outValid <= io_in_valid & ~_GEN_1 & (|_GEN) & _GEN_2;	// \\src\\main\\scala\\MidiUart.scala:66:22, :70:25, :71:12, :93:20, :94:28, :95:27, :105:{19,26}, :106:9, :107:27, :108:25, :112:31
     end
-    else begin	// \\src\\main\\scala\\MidiUart.scala:103:18
-      outMsg_data1 <= io_in_bits[6:0];	// \\src\\main\\scala\\MidiUart.scala:96:19, :119:26
-      outMsg_data2 <= 7'h0;	// \\src\\main\\scala\\MidiUart.scala:96:19, :120:22
+    if (~io_in_valid | _GEN_1 | ~((|_GEN) & _GEN_2)) begin	// \\src\\main\\scala\\MidiUart.scala:63:26, :66:22, :68:19, :93:20, :94:28, :95:27, :105:{19,26}, :106:9, :107:27, :108:25, :112:31
+    end
+    else	// \\src\\main\\scala\\MidiUart.scala:68:19, :93:20, :94:28
+      outMsg_status_status <= statusReg_status;	// \\src\\main\\scala\\MidiUart.scala:63:26, :68:19
+    if (~io_in_valid | _GEN_1 | ~(|_GEN)) begin	// \\src\\main\\scala\\MidiUart.scala:63:26, :66:22, :68:19, :93:20, :94:28, :95:27, :105:{19,26}, :106:9, :107:27
+    end
+    else if (_GEN_0) begin	// \\src\\main\\scala\\MidiUart.scala:83:52
+      outMsg_data1 <= io_in_bits[6:0];	// \\src\\main\\scala\\MidiUart.scala:68:19, :109:35
+      outMsg_data2 <= 7'h0;	// \\src\\main\\scala\\MidiUart.scala:68:19, :110:24
+    end
+    else if (hasData1) begin	// \\src\\main\\scala\\MidiUart.scala:67:25
+      outMsg_data1 <= data1[6:0];	// \\src\\main\\scala\\MidiUart.scala:66:22, :68:19, :117:24
+      outMsg_data2 <= io_in_bits[6:0];	// \\src\\main\\scala\\MidiUart.scala:68:19, :118:35
     end
   end // always @(posedge)
-  `ifdef ENABLE_INITIAL_REG_	// \\src\\main\\scala\\MidiUart.scala:85:7
-    `ifdef FIRRTL_BEFORE_INITIAL	// \\src\\main\\scala\\MidiUart.scala:85:7
-      `FIRRTL_BEFORE_INITIAL	// \\src\\main\\scala\\MidiUart.scala:85:7
+  `ifdef ENABLE_INITIAL_REG_	// \\src\\main\\scala\\MidiUart.scala:56:7
+    `ifdef FIRRTL_BEFORE_INITIAL	// \\src\\main\\scala\\MidiUart.scala:56:7
+      `FIRRTL_BEFORE_INITIAL	// \\src\\main\\scala\\MidiUart.scala:56:7
     `endif // FIRRTL_BEFORE_INITIAL
-    initial begin	// \\src\\main\\scala\\MidiUart.scala:85:7
-      automatic logic [31:0] _RANDOM[0:1];	// \\src\\main\\scala\\MidiUart.scala:85:7
-      `ifdef INIT_RANDOM_PROLOG_	// \\src\\main\\scala\\MidiUart.scala:85:7
-        `INIT_RANDOM_PROLOG_	// \\src\\main\\scala\\MidiUart.scala:85:7
+    initial begin	// \\src\\main\\scala\\MidiUart.scala:56:7
+      automatic logic [31:0] _RANDOM[0:1];	// \\src\\main\\scala\\MidiUart.scala:56:7
+      `ifdef INIT_RANDOM_PROLOG_	// \\src\\main\\scala\\MidiUart.scala:56:7
+        `INIT_RANDOM_PROLOG_	// \\src\\main\\scala\\MidiUart.scala:56:7
       `endif // INIT_RANDOM_PROLOG_
-      `ifdef RANDOMIZE_REG_INIT	// \\src\\main\\scala\\MidiUart.scala:85:7
+      `ifdef RANDOMIZE_REG_INIT	// \\src\\main\\scala\\MidiUart.scala:56:7
         for (logic [1:0] i = 2'h0; i < 2'h2; i += 2'h1) begin
-          _RANDOM[i[0]] = `RANDOM;	// \\src\\main\\scala\\MidiUart.scala:85:7
-        end	// \\src\\main\\scala\\MidiUart.scala:85:7
-        status = _RANDOM[1'h0][7:0];	// \\src\\main\\scala\\MidiUart.scala:85:7, :92:23
-        d1 = _RANDOM[1'h0][14:8];	// \\src\\main\\scala\\MidiUart.scala:85:7, :92:23, :93:15
-        haveD1 = _RANDOM[1'h0][15];	// \\src\\main\\scala\\MidiUart.scala:85:7, :92:23, :94:23
-        outValid = _RANDOM[1'h0][16];	// \\src\\main\\scala\\MidiUart.scala:85:7, :92:23, :95:25
-        outMsg_status = _RANDOM[1'h0][24:17];	// \\src\\main\\scala\\MidiUart.scala:85:7, :92:23, :96:19
-        outMsg_data1 = _RANDOM[1'h0][31:25];	// \\src\\main\\scala\\MidiUart.scala:85:7, :92:23, :96:19
-        outMsg_data2 = _RANDOM[1'h1][6:0];	// \\src\\main\\scala\\MidiUart.scala:85:7, :96:19
+          _RANDOM[i[0]] = `RANDOM;	// \\src\\main\\scala\\MidiUart.scala:56:7
+        end	// \\src\\main\\scala\\MidiUart.scala:56:7
+        statusReg_isStatus = _RANDOM[1'h0][0];	// \\src\\main\\scala\\MidiUart.scala:56:7, :63:26
+        statusReg_status = _RANDOM[1'h0][3:1];	// \\src\\main\\scala\\MidiUart.scala:56:7, :63:26
+        statusReg_channel = _RANDOM[1'h0][7:4];	// \\src\\main\\scala\\MidiUart.scala:56:7, :63:26
+        data1 = _RANDOM[1'h0][15:8];	// \\src\\main\\scala\\MidiUart.scala:56:7, :63:26, :66:22
+        hasData1 = _RANDOM[1'h0][16];	// \\src\\main\\scala\\MidiUart.scala:56:7, :63:26, :67:25
+        outMsg_status_status = _RANDOM[1'h0][20:18];	// \\src\\main\\scala\\MidiUart.scala:56:7, :63:26, :68:19
+        outMsg_data1 = _RANDOM[1'h0][31:25];	// \\src\\main\\scala\\MidiUart.scala:56:7, :63:26, :68:19
+        outMsg_data2 = _RANDOM[1'h1][6:0];	// \\src\\main\\scala\\MidiUart.scala:56:7, :68:19
+        outValid = _RANDOM[1'h1][7];	// \\src\\main\\scala\\MidiUart.scala:56:7, :68:19, :70:25
       `endif // RANDOMIZE_REG_INIT
     end // initial
-    `ifdef FIRRTL_AFTER_INITIAL	// \\src\\main\\scala\\MidiUart.scala:85:7
-      `FIRRTL_AFTER_INITIAL	// \\src\\main\\scala\\MidiUart.scala:85:7
+    `ifdef FIRRTL_AFTER_INITIAL	// \\src\\main\\scala\\MidiUart.scala:56:7
+      `FIRRTL_AFTER_INITIAL	// \\src\\main\\scala\\MidiUart.scala:56:7
     `endif // FIRRTL_AFTER_INITIAL
   `endif // ENABLE_INITIAL_REG_
-  assign io_msg_valid = outValid;	// \\src\\main\\scala\\MidiUart.scala:85:7, :95:25
-  assign io_msg_bits_status = outMsg_status;	// \\src\\main\\scala\\MidiUart.scala:85:7, :96:19
-  assign io_msg_bits_data1 = outMsg_data1;	// \\src\\main\\scala\\MidiUart.scala:85:7, :96:19
-  assign io_msg_bits_data2 = outMsg_data2;	// \\src\\main\\scala\\MidiUart.scala:85:7, :96:19
+  assign io_msg_valid = outValid;	// \\src\\main\\scala\\MidiUart.scala:56:7, :70:25
+  assign io_msg_bits_status_status = outMsg_status_status;	// \\src\\main\\scala\\MidiUart.scala:56:7, :68:19
+  assign io_msg_bits_data1 = outMsg_data1;	// \\src\\main\\scala\\MidiUart.scala:56:7, :68:19
+  assign io_msg_bits_data2 = outMsg_data2;	// \\src\\main\\scala\\MidiUart.scala:56:7, :68:19
 endmodule
 
-module MidiTop(	// \\src\\main\\scala\\MidiUart.scala:154:7
-  input          clock,	// \\src\\main\\scala\\MidiUart.scala:154:7
-                 reset,	// \\src\\main\\scala\\MidiUart.scala:154:7
-                 io_rx,	// \\src\\main\\scala\\MidiUart.scala:156:14
-  output [6:0]   io_data1,	// \\src\\main\\scala\\MidiUart.scala:156:14
-  output [127:0] io_held	// \\src\\main\\scala\\MidiUart.scala:156:14
+module MidiTop(	// \\src\\main\\scala\\MidiUart.scala:138:7
+  input          clock,	// \\src\\main\\scala\\MidiUart.scala:138:7
+                 reset,	// \\src\\main\\scala\\MidiUart.scala:138:7
+                 io_rx,	// \\src\\main\\scala\\MidiUart.scala:140:14
+  output [6:0]   io_data1,	// \\src\\main\\scala\\MidiUart.scala:140:14
+  output [127:0] io_held	// \\src\\main\\scala\\MidiUart.scala:140:14
 );
 
-  wire       _parser_io_msg_valid;	// \\src\\main\\scala\\MidiUart.scala:159:22
-  wire [7:0] _parser_io_msg_bits_status;	// \\src\\main\\scala\\MidiUart.scala:159:22
-  wire [6:0] _parser_io_msg_bits_data1;	// \\src\\main\\scala\\MidiUart.scala:159:22
-  wire [6:0] _parser_io_msg_bits_data2;	// \\src\\main\\scala\\MidiUart.scala:159:22
-  wire       _uart_io_channel_valid;	// \\src\\main\\scala\\MidiUart.scala:158:20
-  wire [7:0] _uart_io_channel_bits;	// \\src\\main\\scala\\MidiUart.scala:158:20
-  reg  [7:0] msg_status;	// \\src\\main\\scala\\MidiUart.scala:166:16
-  reg  [6:0] msg_data1;	// \\src\\main\\scala\\MidiUart.scala:166:16
-  reg  [6:0] msg_data2;	// \\src\\main\\scala\\MidiUart.scala:166:16
-  reg        msgVld;	// \\src\\main\\scala\\MidiUart.scala:167:23
-  reg        held_0;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_1;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_2;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_3;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_4;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_5;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_6;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_7;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_8;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_9;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_10;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_11;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_12;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_13;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_14;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_15;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_16;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_17;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_18;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_19;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_20;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_21;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_22;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_23;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_24;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_25;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_26;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_27;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_28;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_29;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_30;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_31;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_32;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_33;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_34;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_35;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_36;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_37;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_38;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_39;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_40;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_41;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_42;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_43;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_44;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_45;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_46;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_47;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_48;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_49;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_50;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_51;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_52;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_53;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_54;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_55;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_56;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_57;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_58;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_59;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_60;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_61;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_62;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_63;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_64;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_65;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_66;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_67;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_68;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_69;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_70;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_71;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_72;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_73;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_74;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_75;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_76;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_77;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_78;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_79;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_80;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_81;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_82;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_83;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_84;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_85;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_86;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_87;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_88;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_89;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_90;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_91;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_92;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_93;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_94;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_95;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_96;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_97;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_98;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_99;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_100;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_101;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_102;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_103;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_104;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_105;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_106;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_107;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_108;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_109;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_110;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_111;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_112;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_113;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_114;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_115;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_116;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_117;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_118;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_119;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_120;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_121;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_122;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_123;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_124;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_125;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_126;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  reg        held_127;	// \\src\\main\\scala\\MidiUart.scala:177:21
-  always @(posedge clock) begin	// \\src\\main\\scala\\MidiUart.scala:154:7
-    if (_parser_io_msg_valid) begin	// \\src\\main\\scala\\MidiUart.scala:159:22
-      msg_status <= _parser_io_msg_bits_status;	// \\src\\main\\scala\\MidiUart.scala:159:22, :166:16
-      msg_data1 <= _parser_io_msg_bits_data1;	// \\src\\main\\scala\\MidiUart.scala:159:22, :166:16
-      msg_data2 <= _parser_io_msg_bits_data2;	// \\src\\main\\scala\\MidiUart.scala:159:22, :166:16
+  wire       _parser_io_msg_valid;	// \\src\\main\\scala\\MidiUart.scala:143:22
+  wire [2:0] _parser_io_msg_bits_status_status;	// \\src\\main\\scala\\MidiUart.scala:143:22
+  wire [6:0] _parser_io_msg_bits_data1;	// \\src\\main\\scala\\MidiUart.scala:143:22
+  wire [6:0] _parser_io_msg_bits_data2;	// \\src\\main\\scala\\MidiUart.scala:143:22
+  wire       _uart_io_channel_valid;	// \\src\\main\\scala\\MidiUart.scala:142:20
+  wire [7:0] _uart_io_channel_bits;	// \\src\\main\\scala\\MidiUart.scala:142:20
+  reg  [2:0] msg_status_status;	// \\src\\main\\scala\\MidiUart.scala:149:16
+  reg  [6:0] msg_data1;	// \\src\\main\\scala\\MidiUart.scala:149:16
+  reg  [6:0] msg_data2;	// \\src\\main\\scala\\MidiUart.scala:149:16
+  reg        msgValid;	// \\src\\main\\scala\\MidiUart.scala:150:25
+  reg        held_0;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_1;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_2;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_3;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_4;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_5;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_6;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_7;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_8;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_9;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_10;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_11;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_12;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_13;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_14;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_15;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_16;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_17;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_18;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_19;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_20;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_21;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_22;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_23;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_24;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_25;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_26;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_27;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_28;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_29;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_30;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_31;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_32;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_33;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_34;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_35;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_36;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_37;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_38;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_39;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_40;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_41;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_42;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_43;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_44;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_45;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_46;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_47;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_48;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_49;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_50;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_51;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_52;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_53;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_54;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_55;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_56;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_57;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_58;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_59;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_60;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_61;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_62;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_63;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_64;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_65;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_66;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_67;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_68;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_69;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_70;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_71;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_72;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_73;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_74;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_75;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_76;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_77;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_78;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_79;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_80;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_81;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_82;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_83;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_84;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_85;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_86;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_87;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_88;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_89;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_90;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_91;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_92;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_93;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_94;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_95;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_96;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_97;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_98;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_99;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_100;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_101;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_102;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_103;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_104;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_105;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_106;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_107;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_108;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_109;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_110;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_111;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_112;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_113;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_114;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_115;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_116;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_117;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_118;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_119;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_120;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_121;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_122;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_123;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_124;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_125;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_126;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  reg        held_127;	// \\src\\main\\scala\\MidiUart.scala:165:21
+  always @(posedge clock) begin	// \\src\\main\\scala\\MidiUart.scala:138:7
+    if (_parser_io_msg_valid) begin	// \\src\\main\\scala\\MidiUart.scala:143:22
+      msg_status_status <= _parser_io_msg_bits_status_status;	// \\src\\main\\scala\\MidiUart.scala:143:22, :149:16
+      msg_data1 <= _parser_io_msg_bits_data1;	// \\src\\main\\scala\\MidiUart.scala:143:22, :149:16
+      msg_data2 <= _parser_io_msg_bits_data2;	// \\src\\main\\scala\\MidiUart.scala:143:22, :149:16
     end
-    if (reset) begin	// \\src\\main\\scala\\MidiUart.scala:154:7
-      msgVld <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23
-      held_0 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_1 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_2 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_3 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_4 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_5 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_6 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_7 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_8 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_9 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_10 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_11 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_12 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_13 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_14 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_15 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_16 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_17 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_18 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_19 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_20 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_21 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_22 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_23 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_24 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_25 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_26 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_27 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_28 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_29 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_30 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_31 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_32 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_33 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_34 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_35 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_36 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_37 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_38 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_39 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_40 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_41 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_42 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_43 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_44 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_45 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_46 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_47 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_48 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_49 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_50 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_51 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_52 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_53 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_54 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_55 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_56 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_57 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_58 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_59 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_60 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_61 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_62 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_63 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_64 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_65 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_66 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_67 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_68 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_69 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_70 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_71 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_72 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_73 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_74 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_75 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_76 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_77 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_78 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_79 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_80 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_81 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_82 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_83 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_84 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_85 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_86 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_87 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_88 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_89 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_90 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_91 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_92 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_93 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_94 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_95 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_96 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_97 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_98 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_99 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_100 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_101 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_102 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_103 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_104 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_105 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_106 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_107 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_108 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_109 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_110 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_111 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_112 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_113 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_114 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_115 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_116 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_117 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_118 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_119 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_120 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_121 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_122 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_123 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_124 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_125 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_126 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
-      held_127 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:167:23, :177:21
+    if (reset) begin	// \\src\\main\\scala\\MidiUart.scala:138:7
+      msgValid <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25
+      held_0 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_1 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_2 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_3 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_4 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_5 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_6 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_7 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_8 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_9 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_10 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_11 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_12 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_13 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_14 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_15 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_16 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_17 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_18 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_19 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_20 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_21 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_22 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_23 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_24 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_25 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_26 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_27 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_28 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_29 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_30 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_31 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_32 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_33 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_34 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_35 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_36 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_37 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_38 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_39 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_40 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_41 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_42 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_43 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_44 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_45 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_46 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_47 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_48 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_49 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_50 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_51 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_52 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_53 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_54 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_55 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_56 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_57 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_58 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_59 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_60 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_61 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_62 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_63 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_64 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_65 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_66 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_67 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_68 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_69 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_70 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_71 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_72 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_73 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_74 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_75 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_76 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_77 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_78 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_79 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_80 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_81 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_82 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_83 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_84 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_85 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_86 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_87 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_88 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_89 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_90 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_91 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_92 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_93 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_94 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_95 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_96 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_97 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_98 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_99 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_100 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_101 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_102 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_103 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_104 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_105 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_106 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_107 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_108 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_109 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_110 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_111 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_112 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_113 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_114 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_115 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_116 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_117 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_118 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_119 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_120 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_121 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_122 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_123 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_124 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_125 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_126 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
+      held_127 <= 1'h0;	// \\src\\main\\scala\\MidiUart.scala:150:25, :165:21
     end
-    else begin	// \\src\\main\\scala\\MidiUart.scala:154:7
-      automatic logic _isOff_T_1;	// \\src\\main\\scala\\MidiUart.scala:174:30
-      automatic logic isOn;	// \\src\\main\\scala\\MidiUart.scala:174:21
-      automatic logic isOff;	// \\src\\main\\scala\\MidiUart.scala:175:22
-      automatic logic _GEN;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_0;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_1;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_2;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_3;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_4;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_5;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_6;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_7;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_8;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_9;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_10;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_11;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_12;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_13;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_14;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_15;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_16;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_17;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_18;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_19;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_20;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_21;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_22;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_23;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_24;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_25;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_26;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_27;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_28;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_29;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_30;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_31;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_32;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_33;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_34;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_35;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_36;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_37;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_38;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_39;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_40;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_41;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_42;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_43;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_44;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_45;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_46;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_47;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_48;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_49;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_50;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_51;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_52;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_53;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_54;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_55;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_56;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_57;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_58;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_59;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_60;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_61;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_62;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_63;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_64;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_65;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_66;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_67;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_68;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_69;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_70;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_71;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_72;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_73;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_74;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_75;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_76;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_77;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_78;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_79;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_80;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_81;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_82;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_83;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_84;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_85;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_86;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_87;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_88;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_89;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_90;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_91;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_92;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_93;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_94;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_95;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_96;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_97;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_98;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_99;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_100;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_101;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_102;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_103;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_104;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_105;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_106;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_107;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_108;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_109;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_110;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_111;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_112;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_113;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_114;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_115;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_116;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_117;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_118;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_119;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_120;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_121;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_122;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_123;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_124;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      automatic logic _GEN_125;	// \\src\\main\\scala\\MidiUart.scala:178:32
-      _isOff_T_1 = msg_status[7:4] == 4'h9;	// \\src\\main\\scala\\MidiUart.scala:166:16, :171:24, :174:30
-      isOn = msgVld & _isOff_T_1 & (|msg_data2);	// \\src\\main\\scala\\MidiUart.scala:166:16, :167:23, :174:{21,30,61}
-      isOff = msgVld & (msg_status[7:4] == 4'h8 | _isOff_T_1 & msg_data2 == 7'h0);	// \\src\\main\\scala\\MidiUart.scala:166:16, :167:23, :171:24, :174:{30,61}, :175:{22,31,50,77,90}
-      _GEN = msg_data1 == 7'h0;	// \\src\\main\\scala\\MidiUart.scala:166:16, :174:61, :178:32
-      _GEN_0 = msg_data1 == 7'h1;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_1 = msg_data1 == 7'h2;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_2 = msg_data1 == 7'h3;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_3 = msg_data1 == 7'h4;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_4 = msg_data1 == 7'h5;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_5 = msg_data1 == 7'h6;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_6 = msg_data1 == 7'h7;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_7 = msg_data1 == 7'h8;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_8 = msg_data1 == 7'h9;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_9 = msg_data1 == 7'hA;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_10 = msg_data1 == 7'hB;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_11 = msg_data1 == 7'hC;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_12 = msg_data1 == 7'hD;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_13 = msg_data1 == 7'hE;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_14 = msg_data1 == 7'hF;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_15 = msg_data1 == 7'h10;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_16 = msg_data1 == 7'h11;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_17 = msg_data1 == 7'h12;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_18 = msg_data1 == 7'h13;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_19 = msg_data1 == 7'h14;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_20 = msg_data1 == 7'h15;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_21 = msg_data1 == 7'h16;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_22 = msg_data1 == 7'h17;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_23 = msg_data1 == 7'h18;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_24 = msg_data1 == 7'h19;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_25 = msg_data1 == 7'h1A;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_26 = msg_data1 == 7'h1B;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_27 = msg_data1 == 7'h1C;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_28 = msg_data1 == 7'h1D;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_29 = msg_data1 == 7'h1E;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_30 = msg_data1 == 7'h1F;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_31 = msg_data1 == 7'h20;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_32 = msg_data1 == 7'h21;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_33 = msg_data1 == 7'h22;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_34 = msg_data1 == 7'h23;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_35 = msg_data1 == 7'h24;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_36 = msg_data1 == 7'h25;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_37 = msg_data1 == 7'h26;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_38 = msg_data1 == 7'h27;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_39 = msg_data1 == 7'h28;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_40 = msg_data1 == 7'h29;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_41 = msg_data1 == 7'h2A;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_42 = msg_data1 == 7'h2B;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_43 = msg_data1 == 7'h2C;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_44 = msg_data1 == 7'h2D;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_45 = msg_data1 == 7'h2E;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_46 = msg_data1 == 7'h2F;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_47 = msg_data1 == 7'h30;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_48 = msg_data1 == 7'h31;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_49 = msg_data1 == 7'h32;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_50 = msg_data1 == 7'h33;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_51 = msg_data1 == 7'h34;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_52 = msg_data1 == 7'h35;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_53 = msg_data1 == 7'h36;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_54 = msg_data1 == 7'h37;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_55 = msg_data1 == 7'h38;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_56 = msg_data1 == 7'h39;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_57 = msg_data1 == 7'h3A;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_58 = msg_data1 == 7'h3B;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_59 = msg_data1 == 7'h3C;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_60 = msg_data1 == 7'h3D;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_61 = msg_data1 == 7'h3E;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_62 = msg_data1 == 7'h3F;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_63 = msg_data1 == 7'h40;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_64 = msg_data1 == 7'h41;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_65 = msg_data1 == 7'h42;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_66 = msg_data1 == 7'h43;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_67 = msg_data1 == 7'h44;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_68 = msg_data1 == 7'h45;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_69 = msg_data1 == 7'h46;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_70 = msg_data1 == 7'h47;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_71 = msg_data1 == 7'h48;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_72 = msg_data1 == 7'h49;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_73 = msg_data1 == 7'h4A;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_74 = msg_data1 == 7'h4B;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_75 = msg_data1 == 7'h4C;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_76 = msg_data1 == 7'h4D;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_77 = msg_data1 == 7'h4E;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_78 = msg_data1 == 7'h4F;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_79 = msg_data1 == 7'h50;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_80 = msg_data1 == 7'h51;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_81 = msg_data1 == 7'h52;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_82 = msg_data1 == 7'h53;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_83 = msg_data1 == 7'h54;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_84 = msg_data1 == 7'h55;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_85 = msg_data1 == 7'h56;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_86 = msg_data1 == 7'h57;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_87 = msg_data1 == 7'h58;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_88 = msg_data1 == 7'h59;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_89 = msg_data1 == 7'h5A;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_90 = msg_data1 == 7'h5B;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_91 = msg_data1 == 7'h5C;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_92 = msg_data1 == 7'h5D;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_93 = msg_data1 == 7'h5E;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_94 = msg_data1 == 7'h5F;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_95 = msg_data1 == 7'h60;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_96 = msg_data1 == 7'h61;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_97 = msg_data1 == 7'h62;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_98 = msg_data1 == 7'h63;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_99 = msg_data1 == 7'h64;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_100 = msg_data1 == 7'h65;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_101 = msg_data1 == 7'h66;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_102 = msg_data1 == 7'h67;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_103 = msg_data1 == 7'h68;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_104 = msg_data1 == 7'h69;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_105 = msg_data1 == 7'h6A;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_106 = msg_data1 == 7'h6B;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_107 = msg_data1 == 7'h6C;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_108 = msg_data1 == 7'h6D;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_109 = msg_data1 == 7'h6E;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_110 = msg_data1 == 7'h6F;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_111 = msg_data1 == 7'h70;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_112 = msg_data1 == 7'h71;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_113 = msg_data1 == 7'h72;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_114 = msg_data1 == 7'h73;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_115 = msg_data1 == 7'h74;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_116 = msg_data1 == 7'h75;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_117 = msg_data1 == 7'h76;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_118 = msg_data1 == 7'h77;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_119 = msg_data1 == 7'h78;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_120 = msg_data1 == 7'h79;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_121 = msg_data1 == 7'h7A;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_122 = msg_data1 == 7'h7B;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_123 = msg_data1 == 7'h7C;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_124 = msg_data1 == 7'h7D;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      _GEN_125 = msg_data1 == 7'h7E;	// \\src\\main\\scala\\MidiUart.scala:166:16, :178:32
-      msgVld <= _parser_io_msg_valid;	// \\src\\main\\scala\\MidiUart.scala:159:22, :167:23
-      held_0 <= ~(isOff & _GEN) & (isOn & _GEN | held_0);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_1 <= ~(isOff & _GEN_0) & (isOn & _GEN_0 | held_1);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_2 <= ~(isOff & _GEN_1) & (isOn & _GEN_1 | held_2);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_3 <= ~(isOff & _GEN_2) & (isOn & _GEN_2 | held_3);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_4 <= ~(isOff & _GEN_3) & (isOn & _GEN_3 | held_4);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_5 <= ~(isOff & _GEN_4) & (isOn & _GEN_4 | held_5);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_6 <= ~(isOff & _GEN_5) & (isOn & _GEN_5 | held_6);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_7 <= ~(isOff & _GEN_6) & (isOn & _GEN_6 | held_7);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_8 <= ~(isOff & _GEN_7) & (isOn & _GEN_7 | held_8);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_9 <= ~(isOff & _GEN_8) & (isOn & _GEN_8 | held_9);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_10 <= ~(isOff & _GEN_9) & (isOn & _GEN_9 | held_10);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_11 <= ~(isOff & _GEN_10) & (isOn & _GEN_10 | held_11);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_12 <= ~(isOff & _GEN_11) & (isOn & _GEN_11 | held_12);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_13 <= ~(isOff & _GEN_12) & (isOn & _GEN_12 | held_13);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_14 <= ~(isOff & _GEN_13) & (isOn & _GEN_13 | held_14);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_15 <= ~(isOff & _GEN_14) & (isOn & _GEN_14 | held_15);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_16 <= ~(isOff & _GEN_15) & (isOn & _GEN_15 | held_16);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_17 <= ~(isOff & _GEN_16) & (isOn & _GEN_16 | held_17);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_18 <= ~(isOff & _GEN_17) & (isOn & _GEN_17 | held_18);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_19 <= ~(isOff & _GEN_18) & (isOn & _GEN_18 | held_19);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_20 <= ~(isOff & _GEN_19) & (isOn & _GEN_19 | held_20);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_21 <= ~(isOff & _GEN_20) & (isOn & _GEN_20 | held_21);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_22 <= ~(isOff & _GEN_21) & (isOn & _GEN_21 | held_22);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_23 <= ~(isOff & _GEN_22) & (isOn & _GEN_22 | held_23);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_24 <= ~(isOff & _GEN_23) & (isOn & _GEN_23 | held_24);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_25 <= ~(isOff & _GEN_24) & (isOn & _GEN_24 | held_25);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_26 <= ~(isOff & _GEN_25) & (isOn & _GEN_25 | held_26);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_27 <= ~(isOff & _GEN_26) & (isOn & _GEN_26 | held_27);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_28 <= ~(isOff & _GEN_27) & (isOn & _GEN_27 | held_28);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_29 <= ~(isOff & _GEN_28) & (isOn & _GEN_28 | held_29);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_30 <= ~(isOff & _GEN_29) & (isOn & _GEN_29 | held_30);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_31 <= ~(isOff & _GEN_30) & (isOn & _GEN_30 | held_31);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_32 <= ~(isOff & _GEN_31) & (isOn & _GEN_31 | held_32);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_33 <= ~(isOff & _GEN_32) & (isOn & _GEN_32 | held_33);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_34 <= ~(isOff & _GEN_33) & (isOn & _GEN_33 | held_34);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_35 <= ~(isOff & _GEN_34) & (isOn & _GEN_34 | held_35);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_36 <= ~(isOff & _GEN_35) & (isOn & _GEN_35 | held_36);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_37 <= ~(isOff & _GEN_36) & (isOn & _GEN_36 | held_37);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_38 <= ~(isOff & _GEN_37) & (isOn & _GEN_37 | held_38);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_39 <= ~(isOff & _GEN_38) & (isOn & _GEN_38 | held_39);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_40 <= ~(isOff & _GEN_39) & (isOn & _GEN_39 | held_40);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_41 <= ~(isOff & _GEN_40) & (isOn & _GEN_40 | held_41);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_42 <= ~(isOff & _GEN_41) & (isOn & _GEN_41 | held_42);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_43 <= ~(isOff & _GEN_42) & (isOn & _GEN_42 | held_43);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_44 <= ~(isOff & _GEN_43) & (isOn & _GEN_43 | held_44);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_45 <= ~(isOff & _GEN_44) & (isOn & _GEN_44 | held_45);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_46 <= ~(isOff & _GEN_45) & (isOn & _GEN_45 | held_46);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_47 <= ~(isOff & _GEN_46) & (isOn & _GEN_46 | held_47);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_48 <= ~(isOff & _GEN_47) & (isOn & _GEN_47 | held_48);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_49 <= ~(isOff & _GEN_48) & (isOn & _GEN_48 | held_49);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_50 <= ~(isOff & _GEN_49) & (isOn & _GEN_49 | held_50);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_51 <= ~(isOff & _GEN_50) & (isOn & _GEN_50 | held_51);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_52 <= ~(isOff & _GEN_51) & (isOn & _GEN_51 | held_52);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_53 <= ~(isOff & _GEN_52) & (isOn & _GEN_52 | held_53);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_54 <= ~(isOff & _GEN_53) & (isOn & _GEN_53 | held_54);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_55 <= ~(isOff & _GEN_54) & (isOn & _GEN_54 | held_55);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_56 <= ~(isOff & _GEN_55) & (isOn & _GEN_55 | held_56);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_57 <= ~(isOff & _GEN_56) & (isOn & _GEN_56 | held_57);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_58 <= ~(isOff & _GEN_57) & (isOn & _GEN_57 | held_58);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_59 <= ~(isOff & _GEN_58) & (isOn & _GEN_58 | held_59);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_60 <= ~(isOff & _GEN_59) & (isOn & _GEN_59 | held_60);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_61 <= ~(isOff & _GEN_60) & (isOn & _GEN_60 | held_61);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_62 <= ~(isOff & _GEN_61) & (isOn & _GEN_61 | held_62);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_63 <= ~(isOff & _GEN_62) & (isOn & _GEN_62 | held_63);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_64 <= ~(isOff & _GEN_63) & (isOn & _GEN_63 | held_64);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_65 <= ~(isOff & _GEN_64) & (isOn & _GEN_64 | held_65);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_66 <= ~(isOff & _GEN_65) & (isOn & _GEN_65 | held_66);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_67 <= ~(isOff & _GEN_66) & (isOn & _GEN_66 | held_67);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_68 <= ~(isOff & _GEN_67) & (isOn & _GEN_67 | held_68);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_69 <= ~(isOff & _GEN_68) & (isOn & _GEN_68 | held_69);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_70 <= ~(isOff & _GEN_69) & (isOn & _GEN_69 | held_70);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_71 <= ~(isOff & _GEN_70) & (isOn & _GEN_70 | held_71);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_72 <= ~(isOff & _GEN_71) & (isOn & _GEN_71 | held_72);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_73 <= ~(isOff & _GEN_72) & (isOn & _GEN_72 | held_73);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_74 <= ~(isOff & _GEN_73) & (isOn & _GEN_73 | held_74);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_75 <= ~(isOff & _GEN_74) & (isOn & _GEN_74 | held_75);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_76 <= ~(isOff & _GEN_75) & (isOn & _GEN_75 | held_76);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_77 <= ~(isOff & _GEN_76) & (isOn & _GEN_76 | held_77);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_78 <= ~(isOff & _GEN_77) & (isOn & _GEN_77 | held_78);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_79 <= ~(isOff & _GEN_78) & (isOn & _GEN_78 | held_79);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_80 <= ~(isOff & _GEN_79) & (isOn & _GEN_79 | held_80);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_81 <= ~(isOff & _GEN_80) & (isOn & _GEN_80 | held_81);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_82 <= ~(isOff & _GEN_81) & (isOn & _GEN_81 | held_82);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_83 <= ~(isOff & _GEN_82) & (isOn & _GEN_82 | held_83);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_84 <= ~(isOff & _GEN_83) & (isOn & _GEN_83 | held_84);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_85 <= ~(isOff & _GEN_84) & (isOn & _GEN_84 | held_85);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_86 <= ~(isOff & _GEN_85) & (isOn & _GEN_85 | held_86);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_87 <= ~(isOff & _GEN_86) & (isOn & _GEN_86 | held_87);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_88 <= ~(isOff & _GEN_87) & (isOn & _GEN_87 | held_88);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_89 <= ~(isOff & _GEN_88) & (isOn & _GEN_88 | held_89);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_90 <= ~(isOff & _GEN_89) & (isOn & _GEN_89 | held_90);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_91 <= ~(isOff & _GEN_90) & (isOn & _GEN_90 | held_91);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_92 <= ~(isOff & _GEN_91) & (isOn & _GEN_91 | held_92);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_93 <= ~(isOff & _GEN_92) & (isOn & _GEN_92 | held_93);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_94 <= ~(isOff & _GEN_93) & (isOn & _GEN_93 | held_94);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_95 <= ~(isOff & _GEN_94) & (isOn & _GEN_94 | held_95);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_96 <= ~(isOff & _GEN_95) & (isOn & _GEN_95 | held_96);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_97 <= ~(isOff & _GEN_96) & (isOn & _GEN_96 | held_97);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_98 <= ~(isOff & _GEN_97) & (isOn & _GEN_97 | held_98);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_99 <= ~(isOff & _GEN_98) & (isOn & _GEN_98 | held_99);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_100 <= ~(isOff & _GEN_99) & (isOn & _GEN_99 | held_100);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_101 <= ~(isOff & _GEN_100) & (isOn & _GEN_100 | held_101);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_102 <= ~(isOff & _GEN_101) & (isOn & _GEN_101 | held_102);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_103 <= ~(isOff & _GEN_102) & (isOn & _GEN_102 | held_103);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_104 <= ~(isOff & _GEN_103) & (isOn & _GEN_103 | held_104);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_105 <= ~(isOff & _GEN_104) & (isOn & _GEN_104 | held_105);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_106 <= ~(isOff & _GEN_105) & (isOn & _GEN_105 | held_106);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_107 <= ~(isOff & _GEN_106) & (isOn & _GEN_106 | held_107);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_108 <= ~(isOff & _GEN_107) & (isOn & _GEN_107 | held_108);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_109 <= ~(isOff & _GEN_108) & (isOn & _GEN_108 | held_109);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_110 <= ~(isOff & _GEN_109) & (isOn & _GEN_109 | held_110);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_111 <= ~(isOff & _GEN_110) & (isOn & _GEN_110 | held_111);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_112 <= ~(isOff & _GEN_111) & (isOn & _GEN_111 | held_112);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_113 <= ~(isOff & _GEN_112) & (isOn & _GEN_112 | held_113);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_114 <= ~(isOff & _GEN_113) & (isOn & _GEN_113 | held_114);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_115 <= ~(isOff & _GEN_114) & (isOn & _GEN_114 | held_115);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_116 <= ~(isOff & _GEN_115) & (isOn & _GEN_115 | held_116);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_117 <= ~(isOff & _GEN_116) & (isOn & _GEN_116 | held_117);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_118 <= ~(isOff & _GEN_117) & (isOn & _GEN_117 | held_118);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_119 <= ~(isOff & _GEN_118) & (isOn & _GEN_118 | held_119);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_120 <= ~(isOff & _GEN_119) & (isOn & _GEN_119 | held_120);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_121 <= ~(isOff & _GEN_120) & (isOn & _GEN_120 | held_121);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_122 <= ~(isOff & _GEN_121) & (isOn & _GEN_121 | held_122);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_123 <= ~(isOff & _GEN_122) & (isOn & _GEN_122 | held_123);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_124 <= ~(isOff & _GEN_123) & (isOn & _GEN_123 | held_124);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_125 <= ~(isOff & _GEN_124) & (isOn & _GEN_124 | held_125);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_126 <= ~(isOff & _GEN_125) & (isOn & _GEN_125 | held_126);	// \\src\\main\\scala\\MidiUart.scala:174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
-      held_127 <= ~(isOff & (&msg_data1)) & (isOn & (&msg_data1) | held_127);	// \\src\\main\\scala\\MidiUart.scala:166:16, :174:21, :175:22, :177:21, :178:{14,32}, :179:{15,33}
+    else begin	// \\src\\main\\scala\\MidiUart.scala:138:7
+      automatic logic _isOff_T_1;	// \\src\\main\\scala\\MidiUart.scala:161:32
+      automatic logic isOn;	// \\src\\main\\scala\\MidiUart.scala:161:23
+      automatic logic isOff;	// \\src\\main\\scala\\MidiUart.scala:163:14
+      automatic logic _GEN;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_0;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_1;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_2;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_3;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_4;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_5;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_6;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_7;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_8;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_9;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_10;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_11;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_12;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_13;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_14;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_15;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_16;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_17;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_18;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_19;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_20;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_21;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_22;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_23;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_24;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_25;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_26;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_27;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_28;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_29;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_30;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_31;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_32;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_33;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_34;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_35;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_36;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_37;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_38;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_39;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_40;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_41;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_42;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_43;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_44;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_45;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_46;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_47;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_48;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_49;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_50;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_51;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_52;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_53;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_54;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_55;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_56;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_57;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_58;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_59;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_60;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_61;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_62;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_63;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_64;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_65;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_66;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_67;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_68;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_69;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_70;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_71;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_72;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_73;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_74;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_75;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_76;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_77;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_78;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_79;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_80;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_81;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_82;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_83;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_84;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_85;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_86;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_87;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_88;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_89;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_90;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_91;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_92;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_93;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_94;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_95;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_96;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_97;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_98;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_99;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_100;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_101;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_102;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_103;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_104;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_105;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_106;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_107;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_108;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_109;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_110;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_111;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_112;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_113;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_114;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_115;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_116;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_117;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_118;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_119;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_120;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_121;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_122;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_123;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_124;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      automatic logic _GEN_125;	// \\src\\main\\scala\\MidiUart.scala:167:21
+      _isOff_T_1 = msg_status_status == 3'h1;	// \\src\\main\\scala\\MidiUart.scala:138:7, :149:16, :161:32
+      isOn = msgValid & _isOff_T_1 & (|msg_data2);	// \\src\\main\\scala\\MidiUart.scala:149:16, :150:25, :161:{23,32,68}
+      isOff = msgValid & (msg_status_status == 3'h0 | _isOff_T_1 & msg_data2 == 7'h0);	// \\src\\main\\scala\\MidiUart.scala:138:7, :149:16, :150:25, :161:{32,68}, :163:{14,23,46,77,90}
+      _GEN = msg_data1 == 7'h0;	// \\src\\main\\scala\\MidiUart.scala:149:16, :161:68, :167:21
+      _GEN_0 = msg_data1 == 7'h1;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_1 = msg_data1 == 7'h2;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_2 = msg_data1 == 7'h3;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_3 = msg_data1 == 7'h4;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_4 = msg_data1 == 7'h5;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_5 = msg_data1 == 7'h6;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_6 = msg_data1 == 7'h7;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_7 = msg_data1 == 7'h8;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_8 = msg_data1 == 7'h9;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_9 = msg_data1 == 7'hA;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_10 = msg_data1 == 7'hB;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_11 = msg_data1 == 7'hC;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_12 = msg_data1 == 7'hD;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_13 = msg_data1 == 7'hE;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_14 = msg_data1 == 7'hF;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_15 = msg_data1 == 7'h10;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_16 = msg_data1 == 7'h11;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_17 = msg_data1 == 7'h12;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_18 = msg_data1 == 7'h13;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_19 = msg_data1 == 7'h14;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_20 = msg_data1 == 7'h15;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_21 = msg_data1 == 7'h16;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_22 = msg_data1 == 7'h17;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_23 = msg_data1 == 7'h18;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_24 = msg_data1 == 7'h19;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_25 = msg_data1 == 7'h1A;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_26 = msg_data1 == 7'h1B;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_27 = msg_data1 == 7'h1C;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_28 = msg_data1 == 7'h1D;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_29 = msg_data1 == 7'h1E;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_30 = msg_data1 == 7'h1F;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_31 = msg_data1 == 7'h20;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_32 = msg_data1 == 7'h21;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_33 = msg_data1 == 7'h22;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_34 = msg_data1 == 7'h23;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_35 = msg_data1 == 7'h24;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_36 = msg_data1 == 7'h25;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_37 = msg_data1 == 7'h26;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_38 = msg_data1 == 7'h27;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_39 = msg_data1 == 7'h28;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_40 = msg_data1 == 7'h29;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_41 = msg_data1 == 7'h2A;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_42 = msg_data1 == 7'h2B;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_43 = msg_data1 == 7'h2C;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_44 = msg_data1 == 7'h2D;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_45 = msg_data1 == 7'h2E;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_46 = msg_data1 == 7'h2F;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_47 = msg_data1 == 7'h30;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_48 = msg_data1 == 7'h31;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_49 = msg_data1 == 7'h32;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_50 = msg_data1 == 7'h33;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_51 = msg_data1 == 7'h34;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_52 = msg_data1 == 7'h35;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_53 = msg_data1 == 7'h36;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_54 = msg_data1 == 7'h37;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_55 = msg_data1 == 7'h38;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_56 = msg_data1 == 7'h39;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_57 = msg_data1 == 7'h3A;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_58 = msg_data1 == 7'h3B;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_59 = msg_data1 == 7'h3C;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_60 = msg_data1 == 7'h3D;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_61 = msg_data1 == 7'h3E;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_62 = msg_data1 == 7'h3F;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_63 = msg_data1 == 7'h40;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_64 = msg_data1 == 7'h41;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_65 = msg_data1 == 7'h42;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_66 = msg_data1 == 7'h43;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_67 = msg_data1 == 7'h44;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_68 = msg_data1 == 7'h45;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_69 = msg_data1 == 7'h46;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_70 = msg_data1 == 7'h47;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_71 = msg_data1 == 7'h48;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_72 = msg_data1 == 7'h49;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_73 = msg_data1 == 7'h4A;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_74 = msg_data1 == 7'h4B;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_75 = msg_data1 == 7'h4C;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_76 = msg_data1 == 7'h4D;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_77 = msg_data1 == 7'h4E;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_78 = msg_data1 == 7'h4F;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_79 = msg_data1 == 7'h50;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_80 = msg_data1 == 7'h51;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_81 = msg_data1 == 7'h52;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_82 = msg_data1 == 7'h53;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_83 = msg_data1 == 7'h54;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_84 = msg_data1 == 7'h55;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_85 = msg_data1 == 7'h56;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_86 = msg_data1 == 7'h57;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_87 = msg_data1 == 7'h58;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_88 = msg_data1 == 7'h59;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_89 = msg_data1 == 7'h5A;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_90 = msg_data1 == 7'h5B;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_91 = msg_data1 == 7'h5C;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_92 = msg_data1 == 7'h5D;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_93 = msg_data1 == 7'h5E;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_94 = msg_data1 == 7'h5F;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_95 = msg_data1 == 7'h60;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_96 = msg_data1 == 7'h61;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_97 = msg_data1 == 7'h62;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_98 = msg_data1 == 7'h63;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_99 = msg_data1 == 7'h64;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_100 = msg_data1 == 7'h65;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_101 = msg_data1 == 7'h66;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_102 = msg_data1 == 7'h67;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_103 = msg_data1 == 7'h68;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_104 = msg_data1 == 7'h69;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_105 = msg_data1 == 7'h6A;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_106 = msg_data1 == 7'h6B;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_107 = msg_data1 == 7'h6C;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_108 = msg_data1 == 7'h6D;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_109 = msg_data1 == 7'h6E;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_110 = msg_data1 == 7'h6F;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_111 = msg_data1 == 7'h70;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_112 = msg_data1 == 7'h71;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_113 = msg_data1 == 7'h72;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_114 = msg_data1 == 7'h73;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_115 = msg_data1 == 7'h74;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_116 = msg_data1 == 7'h75;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_117 = msg_data1 == 7'h76;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_118 = msg_data1 == 7'h77;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_119 = msg_data1 == 7'h78;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_120 = msg_data1 == 7'h79;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_121 = msg_data1 == 7'h7A;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_122 = msg_data1 == 7'h7B;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_123 = msg_data1 == 7'h7C;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_124 = msg_data1 == 7'h7D;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      _GEN_125 = msg_data1 == 7'h7E;	// \\src\\main\\scala\\MidiUart.scala:149:16, :167:21
+      msgValid <= _parser_io_msg_valid;	// \\src\\main\\scala\\MidiUart.scala:143:22, :150:25
+      held_0 <= ~(isOff & _GEN) & (isOn & _GEN | held_0);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_1 <= ~(isOff & _GEN_0) & (isOn & _GEN_0 | held_1);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_2 <= ~(isOff & _GEN_1) & (isOn & _GEN_1 | held_2);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_3 <= ~(isOff & _GEN_2) & (isOn & _GEN_2 | held_3);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_4 <= ~(isOff & _GEN_3) & (isOn & _GEN_3 | held_4);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_5 <= ~(isOff & _GEN_4) & (isOn & _GEN_4 | held_5);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_6 <= ~(isOff & _GEN_5) & (isOn & _GEN_5 | held_6);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_7 <= ~(isOff & _GEN_6) & (isOn & _GEN_6 | held_7);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_8 <= ~(isOff & _GEN_7) & (isOn & _GEN_7 | held_8);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_9 <= ~(isOff & _GEN_8) & (isOn & _GEN_8 | held_9);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_10 <= ~(isOff & _GEN_9) & (isOn & _GEN_9 | held_10);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_11 <= ~(isOff & _GEN_10) & (isOn & _GEN_10 | held_11);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_12 <= ~(isOff & _GEN_11) & (isOn & _GEN_11 | held_12);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_13 <= ~(isOff & _GEN_12) & (isOn & _GEN_12 | held_13);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_14 <= ~(isOff & _GEN_13) & (isOn & _GEN_13 | held_14);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_15 <= ~(isOff & _GEN_14) & (isOn & _GEN_14 | held_15);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_16 <= ~(isOff & _GEN_15) & (isOn & _GEN_15 | held_16);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_17 <= ~(isOff & _GEN_16) & (isOn & _GEN_16 | held_17);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_18 <= ~(isOff & _GEN_17) & (isOn & _GEN_17 | held_18);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_19 <= ~(isOff & _GEN_18) & (isOn & _GEN_18 | held_19);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_20 <= ~(isOff & _GEN_19) & (isOn & _GEN_19 | held_20);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_21 <= ~(isOff & _GEN_20) & (isOn & _GEN_20 | held_21);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_22 <= ~(isOff & _GEN_21) & (isOn & _GEN_21 | held_22);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_23 <= ~(isOff & _GEN_22) & (isOn & _GEN_22 | held_23);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_24 <= ~(isOff & _GEN_23) & (isOn & _GEN_23 | held_24);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_25 <= ~(isOff & _GEN_24) & (isOn & _GEN_24 | held_25);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_26 <= ~(isOff & _GEN_25) & (isOn & _GEN_25 | held_26);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_27 <= ~(isOff & _GEN_26) & (isOn & _GEN_26 | held_27);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_28 <= ~(isOff & _GEN_27) & (isOn & _GEN_27 | held_28);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_29 <= ~(isOff & _GEN_28) & (isOn & _GEN_28 | held_29);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_30 <= ~(isOff & _GEN_29) & (isOn & _GEN_29 | held_30);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_31 <= ~(isOff & _GEN_30) & (isOn & _GEN_30 | held_31);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_32 <= ~(isOff & _GEN_31) & (isOn & _GEN_31 | held_32);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_33 <= ~(isOff & _GEN_32) & (isOn & _GEN_32 | held_33);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_34 <= ~(isOff & _GEN_33) & (isOn & _GEN_33 | held_34);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_35 <= ~(isOff & _GEN_34) & (isOn & _GEN_34 | held_35);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_36 <= ~(isOff & _GEN_35) & (isOn & _GEN_35 | held_36);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_37 <= ~(isOff & _GEN_36) & (isOn & _GEN_36 | held_37);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_38 <= ~(isOff & _GEN_37) & (isOn & _GEN_37 | held_38);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_39 <= ~(isOff & _GEN_38) & (isOn & _GEN_38 | held_39);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_40 <= ~(isOff & _GEN_39) & (isOn & _GEN_39 | held_40);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_41 <= ~(isOff & _GEN_40) & (isOn & _GEN_40 | held_41);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_42 <= ~(isOff & _GEN_41) & (isOn & _GEN_41 | held_42);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_43 <= ~(isOff & _GEN_42) & (isOn & _GEN_42 | held_43);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_44 <= ~(isOff & _GEN_43) & (isOn & _GEN_43 | held_44);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_45 <= ~(isOff & _GEN_44) & (isOn & _GEN_44 | held_45);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_46 <= ~(isOff & _GEN_45) & (isOn & _GEN_45 | held_46);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_47 <= ~(isOff & _GEN_46) & (isOn & _GEN_46 | held_47);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_48 <= ~(isOff & _GEN_47) & (isOn & _GEN_47 | held_48);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_49 <= ~(isOff & _GEN_48) & (isOn & _GEN_48 | held_49);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_50 <= ~(isOff & _GEN_49) & (isOn & _GEN_49 | held_50);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_51 <= ~(isOff & _GEN_50) & (isOn & _GEN_50 | held_51);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_52 <= ~(isOff & _GEN_51) & (isOn & _GEN_51 | held_52);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_53 <= ~(isOff & _GEN_52) & (isOn & _GEN_52 | held_53);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_54 <= ~(isOff & _GEN_53) & (isOn & _GEN_53 | held_54);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_55 <= ~(isOff & _GEN_54) & (isOn & _GEN_54 | held_55);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_56 <= ~(isOff & _GEN_55) & (isOn & _GEN_55 | held_56);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_57 <= ~(isOff & _GEN_56) & (isOn & _GEN_56 | held_57);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_58 <= ~(isOff & _GEN_57) & (isOn & _GEN_57 | held_58);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_59 <= ~(isOff & _GEN_58) & (isOn & _GEN_58 | held_59);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_60 <= ~(isOff & _GEN_59) & (isOn & _GEN_59 | held_60);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_61 <= ~(isOff & _GEN_60) & (isOn & _GEN_60 | held_61);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_62 <= ~(isOff & _GEN_61) & (isOn & _GEN_61 | held_62);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_63 <= ~(isOff & _GEN_62) & (isOn & _GEN_62 | held_63);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_64 <= ~(isOff & _GEN_63) & (isOn & _GEN_63 | held_64);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_65 <= ~(isOff & _GEN_64) & (isOn & _GEN_64 | held_65);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_66 <= ~(isOff & _GEN_65) & (isOn & _GEN_65 | held_66);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_67 <= ~(isOff & _GEN_66) & (isOn & _GEN_66 | held_67);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_68 <= ~(isOff & _GEN_67) & (isOn & _GEN_67 | held_68);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_69 <= ~(isOff & _GEN_68) & (isOn & _GEN_68 | held_69);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_70 <= ~(isOff & _GEN_69) & (isOn & _GEN_69 | held_70);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_71 <= ~(isOff & _GEN_70) & (isOn & _GEN_70 | held_71);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_72 <= ~(isOff & _GEN_71) & (isOn & _GEN_71 | held_72);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_73 <= ~(isOff & _GEN_72) & (isOn & _GEN_72 | held_73);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_74 <= ~(isOff & _GEN_73) & (isOn & _GEN_73 | held_74);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_75 <= ~(isOff & _GEN_74) & (isOn & _GEN_74 | held_75);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_76 <= ~(isOff & _GEN_75) & (isOn & _GEN_75 | held_76);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_77 <= ~(isOff & _GEN_76) & (isOn & _GEN_76 | held_77);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_78 <= ~(isOff & _GEN_77) & (isOn & _GEN_77 | held_78);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_79 <= ~(isOff & _GEN_78) & (isOn & _GEN_78 | held_79);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_80 <= ~(isOff & _GEN_79) & (isOn & _GEN_79 | held_80);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_81 <= ~(isOff & _GEN_80) & (isOn & _GEN_80 | held_81);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_82 <= ~(isOff & _GEN_81) & (isOn & _GEN_81 | held_82);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_83 <= ~(isOff & _GEN_82) & (isOn & _GEN_82 | held_83);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_84 <= ~(isOff & _GEN_83) & (isOn & _GEN_83 | held_84);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_85 <= ~(isOff & _GEN_84) & (isOn & _GEN_84 | held_85);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_86 <= ~(isOff & _GEN_85) & (isOn & _GEN_85 | held_86);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_87 <= ~(isOff & _GEN_86) & (isOn & _GEN_86 | held_87);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_88 <= ~(isOff & _GEN_87) & (isOn & _GEN_87 | held_88);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_89 <= ~(isOff & _GEN_88) & (isOn & _GEN_88 | held_89);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_90 <= ~(isOff & _GEN_89) & (isOn & _GEN_89 | held_90);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_91 <= ~(isOff & _GEN_90) & (isOn & _GEN_90 | held_91);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_92 <= ~(isOff & _GEN_91) & (isOn & _GEN_91 | held_92);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_93 <= ~(isOff & _GEN_92) & (isOn & _GEN_92 | held_93);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_94 <= ~(isOff & _GEN_93) & (isOn & _GEN_93 | held_94);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_95 <= ~(isOff & _GEN_94) & (isOn & _GEN_94 | held_95);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_96 <= ~(isOff & _GEN_95) & (isOn & _GEN_95 | held_96);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_97 <= ~(isOff & _GEN_96) & (isOn & _GEN_96 | held_97);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_98 <= ~(isOff & _GEN_97) & (isOn & _GEN_97 | held_98);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_99 <= ~(isOff & _GEN_98) & (isOn & _GEN_98 | held_99);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_100 <= ~(isOff & _GEN_99) & (isOn & _GEN_99 | held_100);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_101 <= ~(isOff & _GEN_100) & (isOn & _GEN_100 | held_101);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_102 <= ~(isOff & _GEN_101) & (isOn & _GEN_101 | held_102);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_103 <= ~(isOff & _GEN_102) & (isOn & _GEN_102 | held_103);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_104 <= ~(isOff & _GEN_103) & (isOn & _GEN_103 | held_104);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_105 <= ~(isOff & _GEN_104) & (isOn & _GEN_104 | held_105);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_106 <= ~(isOff & _GEN_105) & (isOn & _GEN_105 | held_106);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_107 <= ~(isOff & _GEN_106) & (isOn & _GEN_106 | held_107);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_108 <= ~(isOff & _GEN_107) & (isOn & _GEN_107 | held_108);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_109 <= ~(isOff & _GEN_108) & (isOn & _GEN_108 | held_109);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_110 <= ~(isOff & _GEN_109) & (isOn & _GEN_109 | held_110);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_111 <= ~(isOff & _GEN_110) & (isOn & _GEN_110 | held_111);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_112 <= ~(isOff & _GEN_111) & (isOn & _GEN_111 | held_112);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_113 <= ~(isOff & _GEN_112) & (isOn & _GEN_112 | held_113);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_114 <= ~(isOff & _GEN_113) & (isOn & _GEN_113 | held_114);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_115 <= ~(isOff & _GEN_114) & (isOn & _GEN_114 | held_115);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_116 <= ~(isOff & _GEN_115) & (isOn & _GEN_115 | held_116);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_117 <= ~(isOff & _GEN_116) & (isOn & _GEN_116 | held_117);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_118 <= ~(isOff & _GEN_117) & (isOn & _GEN_117 | held_118);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_119 <= ~(isOff & _GEN_118) & (isOn & _GEN_118 | held_119);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_120 <= ~(isOff & _GEN_119) & (isOn & _GEN_119 | held_120);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_121 <= ~(isOff & _GEN_120) & (isOn & _GEN_120 | held_121);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_122 <= ~(isOff & _GEN_121) & (isOn & _GEN_121 | held_122);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_123 <= ~(isOff & _GEN_122) & (isOn & _GEN_122 | held_123);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_124 <= ~(isOff & _GEN_123) & (isOn & _GEN_123 | held_124);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_125 <= ~(isOff & _GEN_124) & (isOn & _GEN_124 | held_125);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_126 <= ~(isOff & _GEN_125) & (isOn & _GEN_125 | held_126);	// \\src\\main\\scala\\MidiUart.scala:161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
+      held_127 <= ~(isOff & (&msg_data1)) & (isOn & (&msg_data1) | held_127);	// \\src\\main\\scala\\MidiUart.scala:149:16, :161:23, :163:14, :165:21, :166:14, :167:21, :169:15, :170:21
     end
   end // always @(posedge)
-  `ifdef ENABLE_INITIAL_REG_	// \\src\\main\\scala\\MidiUart.scala:154:7
-    `ifdef FIRRTL_BEFORE_INITIAL	// \\src\\main\\scala\\MidiUart.scala:154:7
-      `FIRRTL_BEFORE_INITIAL	// \\src\\main\\scala\\MidiUart.scala:154:7
+  `ifdef ENABLE_INITIAL_REG_	// \\src\\main\\scala\\MidiUart.scala:138:7
+    `ifdef FIRRTL_BEFORE_INITIAL	// \\src\\main\\scala\\MidiUart.scala:138:7
+      `FIRRTL_BEFORE_INITIAL	// \\src\\main\\scala\\MidiUart.scala:138:7
     `endif // FIRRTL_BEFORE_INITIAL
-    initial begin	// \\src\\main\\scala\\MidiUart.scala:154:7
-      automatic logic [31:0] _RANDOM[0:4];	// \\src\\main\\scala\\MidiUart.scala:154:7
-      `ifdef INIT_RANDOM_PROLOG_	// \\src\\main\\scala\\MidiUart.scala:154:7
-        `INIT_RANDOM_PROLOG_	// \\src\\main\\scala\\MidiUart.scala:154:7
+    initial begin	// \\src\\main\\scala\\MidiUart.scala:138:7
+      automatic logic [31:0] _RANDOM[0:4];	// \\src\\main\\scala\\MidiUart.scala:138:7
+      `ifdef INIT_RANDOM_PROLOG_	// \\src\\main\\scala\\MidiUart.scala:138:7
+        `INIT_RANDOM_PROLOG_	// \\src\\main\\scala\\MidiUart.scala:138:7
       `endif // INIT_RANDOM_PROLOG_
-      `ifdef RANDOMIZE_REG_INIT	// \\src\\main\\scala\\MidiUart.scala:154:7
+      `ifdef RANDOMIZE_REG_INIT	// \\src\\main\\scala\\MidiUart.scala:138:7
         for (logic [2:0] i = 3'h0; i < 3'h5; i += 3'h1) begin
-          _RANDOM[i] = `RANDOM;	// \\src\\main\\scala\\MidiUart.scala:154:7
-        end	// \\src\\main\\scala\\MidiUart.scala:154:7
-        msg_status = _RANDOM[3'h0][7:0];	// \\src\\main\\scala\\MidiUart.scala:154:7, :166:16
-        msg_data1 = _RANDOM[3'h0][14:8];	// \\src\\main\\scala\\MidiUart.scala:154:7, :166:16
-        msg_data2 = _RANDOM[3'h0][21:15];	// \\src\\main\\scala\\MidiUart.scala:154:7, :166:16
-        msgVld = _RANDOM[3'h0][22];	// \\src\\main\\scala\\MidiUart.scala:154:7, :166:16, :167:23
-        held_0 = _RANDOM[3'h0][23];	// \\src\\main\\scala\\MidiUart.scala:154:7, :166:16, :177:21
-        held_1 = _RANDOM[3'h0][24];	// \\src\\main\\scala\\MidiUart.scala:154:7, :166:16, :177:21
-        held_2 = _RANDOM[3'h0][25];	// \\src\\main\\scala\\MidiUart.scala:154:7, :166:16, :177:21
-        held_3 = _RANDOM[3'h0][26];	// \\src\\main\\scala\\MidiUart.scala:154:7, :166:16, :177:21
-        held_4 = _RANDOM[3'h0][27];	// \\src\\main\\scala\\MidiUart.scala:154:7, :166:16, :177:21
-        held_5 = _RANDOM[3'h0][28];	// \\src\\main\\scala\\MidiUart.scala:154:7, :166:16, :177:21
-        held_6 = _RANDOM[3'h0][29];	// \\src\\main\\scala\\MidiUart.scala:154:7, :166:16, :177:21
-        held_7 = _RANDOM[3'h0][30];	// \\src\\main\\scala\\MidiUart.scala:154:7, :166:16, :177:21
-        held_8 = _RANDOM[3'h0][31];	// \\src\\main\\scala\\MidiUart.scala:154:7, :166:16, :177:21
-        held_9 = _RANDOM[3'h1][0];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_10 = _RANDOM[3'h1][1];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_11 = _RANDOM[3'h1][2];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_12 = _RANDOM[3'h1][3];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_13 = _RANDOM[3'h1][4];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_14 = _RANDOM[3'h1][5];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_15 = _RANDOM[3'h1][6];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_16 = _RANDOM[3'h1][7];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_17 = _RANDOM[3'h1][8];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_18 = _RANDOM[3'h1][9];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_19 = _RANDOM[3'h1][10];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_20 = _RANDOM[3'h1][11];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_21 = _RANDOM[3'h1][12];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_22 = _RANDOM[3'h1][13];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_23 = _RANDOM[3'h1][14];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_24 = _RANDOM[3'h1][15];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_25 = _RANDOM[3'h1][16];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_26 = _RANDOM[3'h1][17];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_27 = _RANDOM[3'h1][18];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_28 = _RANDOM[3'h1][19];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_29 = _RANDOM[3'h1][20];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_30 = _RANDOM[3'h1][21];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_31 = _RANDOM[3'h1][22];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_32 = _RANDOM[3'h1][23];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_33 = _RANDOM[3'h1][24];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_34 = _RANDOM[3'h1][25];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_35 = _RANDOM[3'h1][26];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_36 = _RANDOM[3'h1][27];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_37 = _RANDOM[3'h1][28];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_38 = _RANDOM[3'h1][29];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_39 = _RANDOM[3'h1][30];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_40 = _RANDOM[3'h1][31];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_41 = _RANDOM[3'h2][0];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_42 = _RANDOM[3'h2][1];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_43 = _RANDOM[3'h2][2];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_44 = _RANDOM[3'h2][3];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_45 = _RANDOM[3'h2][4];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_46 = _RANDOM[3'h2][5];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_47 = _RANDOM[3'h2][6];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_48 = _RANDOM[3'h2][7];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_49 = _RANDOM[3'h2][8];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_50 = _RANDOM[3'h2][9];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_51 = _RANDOM[3'h2][10];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_52 = _RANDOM[3'h2][11];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_53 = _RANDOM[3'h2][12];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_54 = _RANDOM[3'h2][13];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_55 = _RANDOM[3'h2][14];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_56 = _RANDOM[3'h2][15];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_57 = _RANDOM[3'h2][16];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_58 = _RANDOM[3'h2][17];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_59 = _RANDOM[3'h2][18];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_60 = _RANDOM[3'h2][19];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_61 = _RANDOM[3'h2][20];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_62 = _RANDOM[3'h2][21];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_63 = _RANDOM[3'h2][22];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_64 = _RANDOM[3'h2][23];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_65 = _RANDOM[3'h2][24];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_66 = _RANDOM[3'h2][25];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_67 = _RANDOM[3'h2][26];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_68 = _RANDOM[3'h2][27];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_69 = _RANDOM[3'h2][28];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_70 = _RANDOM[3'h2][29];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_71 = _RANDOM[3'h2][30];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_72 = _RANDOM[3'h2][31];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_73 = _RANDOM[3'h3][0];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_74 = _RANDOM[3'h3][1];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_75 = _RANDOM[3'h3][2];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_76 = _RANDOM[3'h3][3];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_77 = _RANDOM[3'h3][4];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_78 = _RANDOM[3'h3][5];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_79 = _RANDOM[3'h3][6];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_80 = _RANDOM[3'h3][7];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_81 = _RANDOM[3'h3][8];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_82 = _RANDOM[3'h3][9];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_83 = _RANDOM[3'h3][10];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_84 = _RANDOM[3'h3][11];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_85 = _RANDOM[3'h3][12];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_86 = _RANDOM[3'h3][13];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_87 = _RANDOM[3'h3][14];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_88 = _RANDOM[3'h3][15];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_89 = _RANDOM[3'h3][16];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_90 = _RANDOM[3'h3][17];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_91 = _RANDOM[3'h3][18];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_92 = _RANDOM[3'h3][19];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_93 = _RANDOM[3'h3][20];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_94 = _RANDOM[3'h3][21];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_95 = _RANDOM[3'h3][22];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_96 = _RANDOM[3'h3][23];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_97 = _RANDOM[3'h3][24];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_98 = _RANDOM[3'h3][25];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_99 = _RANDOM[3'h3][26];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_100 = _RANDOM[3'h3][27];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_101 = _RANDOM[3'h3][28];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_102 = _RANDOM[3'h3][29];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_103 = _RANDOM[3'h3][30];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_104 = _RANDOM[3'h3][31];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_105 = _RANDOM[3'h4][0];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_106 = _RANDOM[3'h4][1];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_107 = _RANDOM[3'h4][2];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_108 = _RANDOM[3'h4][3];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_109 = _RANDOM[3'h4][4];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_110 = _RANDOM[3'h4][5];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_111 = _RANDOM[3'h4][6];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_112 = _RANDOM[3'h4][7];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_113 = _RANDOM[3'h4][8];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_114 = _RANDOM[3'h4][9];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_115 = _RANDOM[3'h4][10];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_116 = _RANDOM[3'h4][11];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_117 = _RANDOM[3'h4][12];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_118 = _RANDOM[3'h4][13];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_119 = _RANDOM[3'h4][14];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_120 = _RANDOM[3'h4][15];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_121 = _RANDOM[3'h4][16];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_122 = _RANDOM[3'h4][17];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_123 = _RANDOM[3'h4][18];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_124 = _RANDOM[3'h4][19];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_125 = _RANDOM[3'h4][20];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_126 = _RANDOM[3'h4][21];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
-        held_127 = _RANDOM[3'h4][22];	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21
+          _RANDOM[i] = `RANDOM;	// \\src\\main\\scala\\MidiUart.scala:138:7
+        end	// \\src\\main\\scala\\MidiUart.scala:138:7
+        msg_status_status = _RANDOM[3'h0][3:1];	// \\src\\main\\scala\\MidiUart.scala:138:7, :149:16
+        msg_data1 = _RANDOM[3'h0][14:8];	// \\src\\main\\scala\\MidiUart.scala:138:7, :149:16
+        msg_data2 = _RANDOM[3'h0][21:15];	// \\src\\main\\scala\\MidiUart.scala:138:7, :149:16
+        msgValid = _RANDOM[3'h0][22];	// \\src\\main\\scala\\MidiUart.scala:138:7, :149:16, :150:25
+        held_0 = _RANDOM[3'h0][23];	// \\src\\main\\scala\\MidiUart.scala:138:7, :149:16, :165:21
+        held_1 = _RANDOM[3'h0][24];	// \\src\\main\\scala\\MidiUart.scala:138:7, :149:16, :165:21
+        held_2 = _RANDOM[3'h0][25];	// \\src\\main\\scala\\MidiUart.scala:138:7, :149:16, :165:21
+        held_3 = _RANDOM[3'h0][26];	// \\src\\main\\scala\\MidiUart.scala:138:7, :149:16, :165:21
+        held_4 = _RANDOM[3'h0][27];	// \\src\\main\\scala\\MidiUart.scala:138:7, :149:16, :165:21
+        held_5 = _RANDOM[3'h0][28];	// \\src\\main\\scala\\MidiUart.scala:138:7, :149:16, :165:21
+        held_6 = _RANDOM[3'h0][29];	// \\src\\main\\scala\\MidiUart.scala:138:7, :149:16, :165:21
+        held_7 = _RANDOM[3'h0][30];	// \\src\\main\\scala\\MidiUart.scala:138:7, :149:16, :165:21
+        held_8 = _RANDOM[3'h0][31];	// \\src\\main\\scala\\MidiUart.scala:138:7, :149:16, :165:21
+        held_9 = _RANDOM[3'h1][0];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_10 = _RANDOM[3'h1][1];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_11 = _RANDOM[3'h1][2];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_12 = _RANDOM[3'h1][3];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_13 = _RANDOM[3'h1][4];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_14 = _RANDOM[3'h1][5];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_15 = _RANDOM[3'h1][6];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_16 = _RANDOM[3'h1][7];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_17 = _RANDOM[3'h1][8];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_18 = _RANDOM[3'h1][9];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_19 = _RANDOM[3'h1][10];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_20 = _RANDOM[3'h1][11];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_21 = _RANDOM[3'h1][12];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_22 = _RANDOM[3'h1][13];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_23 = _RANDOM[3'h1][14];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_24 = _RANDOM[3'h1][15];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_25 = _RANDOM[3'h1][16];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_26 = _RANDOM[3'h1][17];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_27 = _RANDOM[3'h1][18];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_28 = _RANDOM[3'h1][19];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_29 = _RANDOM[3'h1][20];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_30 = _RANDOM[3'h1][21];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_31 = _RANDOM[3'h1][22];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_32 = _RANDOM[3'h1][23];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_33 = _RANDOM[3'h1][24];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_34 = _RANDOM[3'h1][25];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_35 = _RANDOM[3'h1][26];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_36 = _RANDOM[3'h1][27];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_37 = _RANDOM[3'h1][28];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_38 = _RANDOM[3'h1][29];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_39 = _RANDOM[3'h1][30];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_40 = _RANDOM[3'h1][31];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_41 = _RANDOM[3'h2][0];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_42 = _RANDOM[3'h2][1];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_43 = _RANDOM[3'h2][2];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_44 = _RANDOM[3'h2][3];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_45 = _RANDOM[3'h2][4];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_46 = _RANDOM[3'h2][5];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_47 = _RANDOM[3'h2][6];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_48 = _RANDOM[3'h2][7];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_49 = _RANDOM[3'h2][8];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_50 = _RANDOM[3'h2][9];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_51 = _RANDOM[3'h2][10];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_52 = _RANDOM[3'h2][11];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_53 = _RANDOM[3'h2][12];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_54 = _RANDOM[3'h2][13];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_55 = _RANDOM[3'h2][14];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_56 = _RANDOM[3'h2][15];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_57 = _RANDOM[3'h2][16];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_58 = _RANDOM[3'h2][17];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_59 = _RANDOM[3'h2][18];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_60 = _RANDOM[3'h2][19];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_61 = _RANDOM[3'h2][20];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_62 = _RANDOM[3'h2][21];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_63 = _RANDOM[3'h2][22];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_64 = _RANDOM[3'h2][23];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_65 = _RANDOM[3'h2][24];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_66 = _RANDOM[3'h2][25];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_67 = _RANDOM[3'h2][26];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_68 = _RANDOM[3'h2][27];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_69 = _RANDOM[3'h2][28];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_70 = _RANDOM[3'h2][29];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_71 = _RANDOM[3'h2][30];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_72 = _RANDOM[3'h2][31];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_73 = _RANDOM[3'h3][0];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_74 = _RANDOM[3'h3][1];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_75 = _RANDOM[3'h3][2];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_76 = _RANDOM[3'h3][3];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_77 = _RANDOM[3'h3][4];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_78 = _RANDOM[3'h3][5];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_79 = _RANDOM[3'h3][6];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_80 = _RANDOM[3'h3][7];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_81 = _RANDOM[3'h3][8];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_82 = _RANDOM[3'h3][9];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_83 = _RANDOM[3'h3][10];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_84 = _RANDOM[3'h3][11];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_85 = _RANDOM[3'h3][12];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_86 = _RANDOM[3'h3][13];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_87 = _RANDOM[3'h3][14];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_88 = _RANDOM[3'h3][15];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_89 = _RANDOM[3'h3][16];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_90 = _RANDOM[3'h3][17];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_91 = _RANDOM[3'h3][18];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_92 = _RANDOM[3'h3][19];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_93 = _RANDOM[3'h3][20];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_94 = _RANDOM[3'h3][21];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_95 = _RANDOM[3'h3][22];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_96 = _RANDOM[3'h3][23];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_97 = _RANDOM[3'h3][24];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_98 = _RANDOM[3'h3][25];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_99 = _RANDOM[3'h3][26];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_100 = _RANDOM[3'h3][27];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_101 = _RANDOM[3'h3][28];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_102 = _RANDOM[3'h3][29];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_103 = _RANDOM[3'h3][30];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_104 = _RANDOM[3'h3][31];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_105 = _RANDOM[3'h4][0];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_106 = _RANDOM[3'h4][1];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_107 = _RANDOM[3'h4][2];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_108 = _RANDOM[3'h4][3];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_109 = _RANDOM[3'h4][4];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_110 = _RANDOM[3'h4][5];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_111 = _RANDOM[3'h4][6];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_112 = _RANDOM[3'h4][7];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_113 = _RANDOM[3'h4][8];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_114 = _RANDOM[3'h4][9];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_115 = _RANDOM[3'h4][10];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_116 = _RANDOM[3'h4][11];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_117 = _RANDOM[3'h4][12];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_118 = _RANDOM[3'h4][13];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_119 = _RANDOM[3'h4][14];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_120 = _RANDOM[3'h4][15];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_121 = _RANDOM[3'h4][16];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_122 = _RANDOM[3'h4][17];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_123 = _RANDOM[3'h4][18];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_124 = _RANDOM[3'h4][19];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_125 = _RANDOM[3'h4][20];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_126 = _RANDOM[3'h4][21];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
+        held_127 = _RANDOM[3'h4][22];	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21
       `endif // RANDOMIZE_REG_INIT
     end // initial
-    `ifdef FIRRTL_AFTER_INITIAL	// \\src\\main\\scala\\MidiUart.scala:154:7
-      `FIRRTL_AFTER_INITIAL	// \\src\\main\\scala\\MidiUart.scala:154:7
+    `ifdef FIRRTL_AFTER_INITIAL	// \\src\\main\\scala\\MidiUart.scala:138:7
+      `FIRRTL_AFTER_INITIAL	// \\src\\main\\scala\\MidiUart.scala:138:7
     `endif // FIRRTL_AFTER_INITIAL
   `endif // ENABLE_INITIAL_REG_
-  UartRx uart (	// \\src\\main\\scala\\MidiUart.scala:158:20
+  UartRx uart (	// \\src\\main\\scala\\MidiUart.scala:142:20
     .clock            (clock),
     .reset            (reset),
     .io_rxd           (io_rx),
     .io_channel_valid (_uart_io_channel_valid),
     .io_channel_bits  (_uart_io_channel_bits)
   );
-  MidiParser parser (	// \\src\\main\\scala\\MidiUart.scala:159:22
-    .clock              (clock),
-    .reset              (reset),
-    .io_in_valid        (_uart_io_channel_valid),	// \\src\\main\\scala\\MidiUart.scala:158:20
-    .io_in_bits         (_uart_io_channel_bits),	// \\src\\main\\scala\\MidiUart.scala:158:20
-    .io_msg_valid       (_parser_io_msg_valid),
-    .io_msg_bits_status (_parser_io_msg_bits_status),
-    .io_msg_bits_data1  (_parser_io_msg_bits_data1),
-    .io_msg_bits_data2  (_parser_io_msg_bits_data2)
+  MidiParser parser (	// \\src\\main\\scala\\MidiUart.scala:143:22
+    .clock                     (clock),
+    .reset                     (reset),
+    .io_in_valid               (_uart_io_channel_valid),	// \\src\\main\\scala\\MidiUart.scala:142:20
+    .io_in_bits                (_uart_io_channel_bits),	// \\src\\main\\scala\\MidiUart.scala:142:20
+    .io_msg_valid              (_parser_io_msg_valid),
+    .io_msg_bits_status_status (_parser_io_msg_bits_status_status),
+    .io_msg_bits_data1         (_parser_io_msg_bits_data1),
+    .io_msg_bits_data2         (_parser_io_msg_bits_data2)
   );
-  assign io_data1 = msg_data1;	// \\src\\main\\scala\\MidiUart.scala:154:7, :166:16
+  assign io_data1 = msg_data1;	// \\src\\main\\scala\\MidiUart.scala:138:7, :149:16
   assign io_held =
     {held_127,
      held_126,
@@ -1253,7 +1269,7 @@ module MidiTop(	// \\src\\main\\scala\\MidiUart.scala:154:7
      held_3,
      held_2,
      held_1,
-     held_0};	// \\src\\main\\scala\\MidiUart.scala:154:7, :177:21, :188:19
+     held_0};	// \\src\\main\\scala\\MidiUart.scala:138:7, :165:21, :178:19
 endmodule
 
 module PWMGenerator(	// \\src\\main\\scala\\Oscillator.scala:266:7
@@ -2296,53 +2312,53 @@ endmodule
 
 // external module MVPBlackBox
 
-module Nexys4Wrapper(	// \\src\\main\\scala\\NEXYS4Wrapper.scala:118:7
-  input        clock,	// \\src\\main\\scala\\NEXYS4Wrapper.scala:119:17
-               reset,	// \\src\\main\\scala\\NEXYS4Wrapper.scala:120:17
-  output       io_AUD_SD,	// \\src\\main\\scala\\NEXYS4Wrapper.scala:138:16
-  inout        io_AUD_PWM,	// \\src\\main\\scala\\NEXYS4Wrapper.scala:138:16
-  input        io_rx,	// \\src\\main\\scala\\NEXYS4Wrapper.scala:138:16
-  output [6:0] io_heldBin,	// \\src\\main\\scala\\NEXYS4Wrapper.scala:138:16
-               io_seg,	// \\src\\main\\scala\\NEXYS4Wrapper.scala:138:16
-  output [7:0] io_an	// \\src\\main\\scala\\NEXYS4Wrapper.scala:138:16
+module Nexys4Wrapper(	// \\src\\main\\scala\\NEXYS4Wrapper.scala:121:7
+  input        clock,	// \\src\\main\\scala\\NEXYS4Wrapper.scala:122:17
+               reset,	// \\src\\main\\scala\\NEXYS4Wrapper.scala:123:17
+  output       io_AUD_SD,	// \\src\\main\\scala\\NEXYS4Wrapper.scala:144:16
+  inout        io_AUD_PWM,	// \\src\\main\\scala\\NEXYS4Wrapper.scala:144:16
+  input        io_rx,	// \\src\\main\\scala\\NEXYS4Wrapper.scala:144:16
+  output [6:0] io_heldBin,	// \\src\\main\\scala\\NEXYS4Wrapper.scala:144:16
+               io_seg,	// \\src\\main\\scala\\NEXYS4Wrapper.scala:144:16
+  output [7:0] io_an	// \\src\\main\\scala\\NEXYS4Wrapper.scala:144:16
 );
 
-  wire       _synth_io_out;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:133:23
-  wire [6:0] _synth_io_heldBin;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:133:23
-  wire       _resetSynchronizer_coreReset;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:126:33
-  wire       _clockGenerator_clk25;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:122:30
-  wire       _clockGenerator_locked;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:122:30
-  Nexys4Clock clockGenerator (	// \\src\\main\\scala\\NEXYS4Wrapper.scala:122:30
+  wire       _synth_io_out;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:139:23
+  wire [6:0] _synth_io_heldBin;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:139:23
+  wire       _resetSynchronizer_coreReset;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:129:33
+  wire       _clockGenerator_clk25;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:125:30
+  wire       _clockGenerator_locked;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:125:30
+  Nexys4Clock clockGenerator (	// \\src\\main\\scala\\NEXYS4Wrapper.scala:125:30
     .clk100 (clock),
-    .reset  (~reset),	// \\src\\main\\scala\\NEXYS4Wrapper.scala:123:47
+    .reset  (~reset),	// \\src\\main\\scala\\NEXYS4Wrapper.scala:126:47
     .clk25  (_clockGenerator_clk25),
     .locked (_clockGenerator_locked)
   );
-  ClockResetSynchronizer resetSynchronizer (	// \\src\\main\\scala\\NEXYS4Wrapper.scala:126:33
-    .clock     (_clockGenerator_clk25),	// \\src\\main\\scala\\NEXYS4Wrapper.scala:122:30
-    .request   (~reset | ~_clockGenerator_locked),	// \\src\\main\\scala\\NEXYS4Wrapper.scala:122:30, :123:47, :128:{43,46}
+  ClockResetSynchronizer resetSynchronizer (	// \\src\\main\\scala\\NEXYS4Wrapper.scala:129:33
+    .clock     (_clockGenerator_clk25),	// \\src\\main\\scala\\NEXYS4Wrapper.scala:125:30
+    .request   (~reset | ~_clockGenerator_locked),	// \\src\\main\\scala\\NEXYS4Wrapper.scala:125:30, :126:47, :131:{43,46}
     .coreReset (_resetSynchronizer_coreReset)
   );
-  SynthTop synth (	// \\src\\main\\scala\\NEXYS4Wrapper.scala:133:23
-    .clock      (_clockGenerator_clk25),	// \\src\\main\\scala\\NEXYS4Wrapper.scala:122:30
-    .reset      (_resetSynchronizer_coreReset),	// \\src\\main\\scala\\NEXYS4Wrapper.scala:126:33
+  SynthTop synth (	// \\src\\main\\scala\\NEXYS4Wrapper.scala:139:23
+    .clock      (_clockGenerator_clk25),	// \\src\\main\\scala\\NEXYS4Wrapper.scala:125:30
+    .reset      (_resetSynchronizer_coreReset),	// \\src\\main\\scala\\NEXYS4Wrapper.scala:129:33
     .io_out     (_synth_io_out),
     .io_rx      (io_rx),
     .io_heldBin (_synth_io_heldBin)
   );
-  SevenSegDisplay segDec (	// \\src\\main\\scala\\NEXYS4Wrapper.scala:144:24
-    .clock    (_clockGenerator_clk25),	// \\src\\main\\scala\\NEXYS4Wrapper.scala:122:30
-    .reset    (_resetSynchronizer_coreReset),	// \\src\\main\\scala\\NEXYS4Wrapper.scala:126:33
-    .io_value (_synth_io_heldBin),	// \\src\\main\\scala\\NEXYS4Wrapper.scala:133:23
+  SevenSegDisplay segDec (	// \\src\\main\\scala\\NEXYS4Wrapper.scala:150:24
+    .clock    (_clockGenerator_clk25),	// \\src\\main\\scala\\NEXYS4Wrapper.scala:125:30
+    .reset    (_resetSynchronizer_coreReset),	// \\src\\main\\scala\\NEXYS4Wrapper.scala:129:33
+    .io_value (_synth_io_heldBin),	// \\src\\main\\scala\\NEXYS4Wrapper.scala:139:23
     .io_seg   (io_seg),
     .io_an    (io_an)
   );
-  MVPBlackBox pwmDriver (	// \\src\\main\\scala\\NEXYS4Wrapper.scala:150:27
-    .in_AUD_PWM (_synth_io_out),	// \\src\\main\\scala\\NEXYS4Wrapper.scala:133:23
+  MVPBlackBox pwmDriver (	// \\src\\main\\scala\\NEXYS4Wrapper.scala:162:27
+    .in_AUD_PWM (_synth_io_out),	// \\src\\main\\scala\\NEXYS4Wrapper.scala:139:23
     .AUD_PWM    (io_AUD_PWM)
   );
-  assign io_AUD_SD = 1'h1;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:118:7, :139:15
-  assign io_heldBin = _synth_io_heldBin;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:118:7, :133:23
+  assign io_AUD_SD = 1'h1;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:121:7, :145:15
+  assign io_heldBin = _synth_io_heldBin;	// \\src\\main\\scala\\NEXYS4Wrapper.scala:121:7, :139:23
 endmodule
 
 
