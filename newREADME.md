@@ -161,10 +161,46 @@ This writes a `.sv` file to `generated/`.
 
 2. Synthesize and program onto FPGA
 3. (Optional) Plug Midi controller into PC
-4. Run
+4. Activate [Venv](#venv)
+5. Run midi forwarding script
+```
+python ./scripts/midi_forward.py
 ```
 
-```
+> ```
+> usage: midi_forward.py [-h] [-p PORT] [-f FILE] [-c [CHANNELS ...]]
+> 
+> Forward MIDI to the FPGA over serial.
+> 
+> If a MIDI controller is detected:
+> - It will default to forwarding MIDI from controller.
+> If no controller is detected:
+> - It will default to forwarding PC Keyboard as MIDI input
+> 
+> > piano layout: bottom row starts at Z = C4 (MIDI 60),
+> > top row starts at Q = C5. Black keys sit on the row above.
+> > bottom octave: Z S X D C V G B H N J M , L . æ -
+> 
+> Control Keys:
+> - f1
+>     - starts/stops playing given midi file
+>     - stopping does not automatically send off notes (complement with f3)
+> - f2
+>     - swap between MIDI controller and PC Keyboard as input
+> - f3
+>     - hard resets all keys to off
+> - esc
+>     - reset keys and exit program 
+> 
+> options:
+>   -h, --help            show this help message and exit
+>   -p PORT, --port PORT  serial port of the Nexys (default: COM11)
+>   -f FILE, --file FILE  MIDI file path or song name in midi/ (default: RushE)
+>   -c [CHANNELS ...], --channels [CHANNELS ...]
+>                         MIDI file channels to play, none given = all (default: [0, 1])
+> ```
+
+6. Jam🎶
 
 ## File Structure
 
@@ -412,7 +448,7 @@ Additional status bytes of same type can be omitted
 > 7. velocity 1 `0x01`
 > 8. ...
 
-Receiving a [System common messages](#system-common-messages) clears the running status
+Receiving a [System common message](#system-common-messages) clears the running status
 
 ### Status has precedence
 
