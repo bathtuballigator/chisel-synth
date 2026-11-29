@@ -62,7 +62,10 @@ It can be played live with a MIDI controller by connecting the FPGA to a compute
   - [File Structure](#file-structure)
 - [Using the Synthesizer](#using-the-synthesizer)
   - [Configuration](#configuration)
+  - [Running the project](#running-the-project)
+    - [Run tests](#run-tests)
 - [Implementation](#implementation)
+  - [Design](#design)
   - [Schematic](#schematic)
   - [Nexys DDR4 Audio Output Specs](#nexys-ddr4-audio-output-specs)
   - [Midi](#midi)
@@ -92,7 +95,7 @@ It can be played live with a MIDI controller by connecting the FPGA to a compute
 | Config file     | .env file, spreadsheet | A file configuring the synthesizer. Voice types and Envelope                                                                              |
 | MIDI            | midi      | Serial protocol. Here used for sending on/off signals for specific notes. Protocol also has 16 channels and velocity which is unused here |
 | Midi Controller | Keyboard  | A device capable of sending Midi signals through a cable. Usually a Piano or Drumpad layout                                               |
-| ADSR Envelope   | Envelope  | Describing volume over time. Measured in ms. Attack, Decay, Sustain, Release. ![alt text](docs/adsr_envelope.png)[^envelopeImg]           |
+| ADSR Envelope   | Envelope  | Volume over time. Attack, decay and release are measured in ms. Sustain is a level from 0 to 1. ![alt text](docs/adsr_envelope.png)[^envelopeImg] |
 | Synthesizer     | synth     | Describing the whole project running on the FPGA                                                                                          |
 |                 |           |                                                                                                                                           |
 
@@ -196,9 +199,114 @@ The rest is typical chisel file structure
 
 ## Configuration
 
-<!-- LUBABA PUT Synthesizer configuration HERE -->
+The synthesizer is configured through `synth.env` in the root of the project.
+Each voice can have its own waveform and ADSR settings.
+
+**Example for one voice**
+
+```dotenv
+VOICE_COUNT=1
+VOICE_0_TYPE=square
+VOICE_0_ENVELOPE_ENABLED=true
+VOICE_0_ATTACK_MS=10
+VOICE_0_DECAY_MS=100
+VOICE_0_SUSTAIN=0.7
+VOICE_0_RELEASE_MS=200
+```
+
+To change the settings you have to open `synth.env` and edit the values. For example,
+change `VOICE_0_TYPE=square` to `VOICE_0_TYPE=sine` to use a sine wave.
+
+Then save the file, regenerate the hardware, rebuild the bitstream in Vivado and
+program the FPGA with the new bitstream to apply the changes.
+
+On Unix systems, we can select a different config file with:
+
+```sh
+export SYNTH_CONFIG=my/config/path
+```
+
+Just replace `my/config/path` with the path to the config file and then run the sbt commands from the same terminal.
+
+| Setting | Values | Default |
+| --- | --- | --- |
+| `AMOUNT_FREQ` | 1-16 notes for the switch-based MVP | `16` |
+| `ROOT_MIDI_NOTE` | First MVP note, 0-127 (`60` = C4, `69` = A4) | `69` |
+| `VOICE_COUNT` | 1-3 voices | `1` |
+| `VOICE_n_TYPE` | `square`, `sine`, `sawtooth` or `triangle` | `square` |
+| `VOICE_n_ENVELOPE_ENABLED` | `true` for ADSR, `false` to turn it off | `false` |
+| `VOICE_n_ATTACK_MS` | Attack time in whole ms, 0 or higher | `10` |
+| `VOICE_n_DECAY_MS` | Decay time in whole ms, 0 or higher | `100` |
+| `VOICE_n_SUSTAIN` | Sustain level, 0-1 | `0.7` |
+| `VOICE_n_RELEASE_MS` | Release time in whole ms, 0 or higher | `200` |
+
+The defaults are used when a setting is left out. `AMOUNT_FREQ` and `ROOT_MIDI_NOTE`
+are kept for the older switch-based MVP. The MIDI synth uses the notes received
+over UART. For the MVP, `ROOT_MIDI_NOTE + AMOUNT_FREQ - 1` cannot exceed 127.
+
+To add another voice, we would have to increase `VOICE_COUNT` and add the same settings with
+`VOICE_1_`, then use `VOICE_2_` for a third voice. etc.
+
+## Running the project
+
+### Run tests
+
+Run all tests from the root of the project:
+
+```sh
+sbt test
+```
+
+Or run a test group separately:
+
+**Configuration loading**
+
+```sh
+sbt "testOnly SynthConfigSpec SynthConfigHardwareSpec"
+```
+
+**Oscillator waveforms**
+
+```sh
+sbt "testOnly OscillatorWaveformSpec SquareOscSpec"
+```
+
+**MIDI input**
+
+```sh
+sbt "testOnly MidiTopSpec MidiParserSpec"
+```
+
+**ADSR envelopes**
+
+```sh
+sbt "testOnly ADSREnvelopeSpec SynthEnvelopeSpec"
+```
+
+**PWM mixing**
+
+```sh
+sbt "testOnly PWMGeneratorSpec PWMSpec"
+```
+
+See [Testing](#testing) for a short description of each group.
 
 # Implementation
+
+## Design
+
+- We use a readable `.env` file so the voices and envelopes can be configured
+  before building. Only the selected waveform voices are generated.
+- MIDI pitch values are calculated in Scala before generation. The oscillators
+  use these precomputed values to avoid a hardware divider for pitch changes.
+- One note selector is shared between the voice banks to avoid duplicating it.
+  Notes keep their slots during release so the fade-out can finish.
+- Each note's envelope is applied before mixing, allowing notes to be at
+  different envelope stages at the same time.
+- The mixed samples are normalized by the number of oscillator inputs to keep
+  the result within the PWM range.
+- We use a 25 MHz core clock to address the timing problems at 50 MHz. An MMCM
+  produces this clock from the board's 100 MHz oscillator.
 
 ## Schematic
 
@@ -212,7 +320,7 @@ The rest is typical chisel file structure
 
 
 > [!CAUTION]
-> Input should be low impedance `Z` for logic `1`. For logic `0` output should not be driven.
+> `AUD_PWM` should be high impedance (`Z`) for logic `1` and driven low for logic `0`.
 > [^nexys4Pwm]
 
 > [!NOTE]
@@ -225,7 +333,7 @@ The rest is typical chisel file structure
 
 Generating a signal is simple
 - Connect output to a PWM generator
-  - setting duty cycle to what frequency we want to produce
+  - setting the duty cycle from the current mixed audio sample
 
 Sample verilog code included below
 
@@ -390,6 +498,34 @@ We do this by
 
 
 ## Testing
+
+The commands for all tests and individual groups are under
+[Run tests](#run-tests).
+
+**Configuration loading**
+
+Checks that settings load correctly, invalid values are rejected and the older
+MVP's configured note bank works.
+
+**Oscillator waveforms**
+
+Checks that all four waveforms produce the expected output and respond
+correctly to pitch changes and reset.
+
+**MIDI input**
+
+Checks that MIDI messages are decoded correctly and that held notes update
+when keys are pressed or released.
+
+**ADSR envelopes**
+
+Checks the attack, decay, sustain and release stages, including that notes
+fade out correctly after release.
+
+**PWM mixing**
+
+Checks that multiple voices mix correctly and that different sample levels
+produce the expected PWM duty cycle.
 
 # Discussion
 
