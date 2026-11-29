@@ -1580,14 +1580,12 @@ module Synth(	// \\src\\main\\scala\\Synth.scala:11:7
   wire [15:0] _active_adsr_io_level;	// \\src\\main\\scala\\Synth.scala:31:22
   wire        _active_adsr_io_active;	// \\src\\main\\scala\\Synth.scala:31:22
   wire [7:0]  _osc_io_sample;	// \\src\\main\\scala\\Synth.scala:20:11
-  wire [24:0] _active_scaled_T_1 =
-    {{17{_osc_io_sample[7]}}, _osc_io_sample} * {9'h0, _active_adsr_io_level};	// \\src\\main\\scala\\Synth.scala:20:11, :31:22, :40:33
-  wire [25:0] active_scaled =
-    $signed({_active_scaled_T_1[24], _active_scaled_T_1}) / 26'shFFFF;	// \\src\\main\\scala\\Synth.scala:40:{33,47}
+  wire [23:0] _active_scaled_T_1 =
+    {{16{_osc_io_sample[7]}}, _osc_io_sample} * {8'h0, _active_adsr_io_level};	// \\src\\main\\scala\\Synth.scala:20:11, :31:22, :39:33, :40:21
   Oscillator osc (	// \\src\\main\\scala\\Synth.scala:20:11
     .clock        (clock),
     .reset        (reset),
-    .io_increment (io_gate | _active_adsr_io_active ? io_increment : 32'h0),	// \\src\\main\\scala\\Synth.scala:31:22, :47:{26,35}
+    .io_increment (io_gate | _active_adsr_io_active ? io_increment : 32'h0),	// \\src\\main\\scala\\Synth.scala:31:22, :46:{26,35}
     .io_sample    (_osc_io_sample)
   );
   ADSREnvelope active_adsr (	// \\src\\main\\scala\\Synth.scala:31:22
@@ -1597,7 +1595,7 @@ module Synth(	// \\src\\main\\scala\\Synth.scala:11:7
     .io_level  (_active_adsr_io_level),
     .io_active (_active_adsr_io_active)
   );
-  assign io_sample = _active_adsr_io_active ? active_scaled[7:0] : 8'h0;	// \\src\\main\\scala\\Synth.scala:11:7, :31:22, :40:47, :41:21
+  assign io_sample = _active_adsr_io_active ? _active_scaled_T_1[23:16] : 8'h0;	// \\src\\main\\scala\\Synth.scala:11:7, :31:22, :39:{33,47}, :40:21
   assign io_active = _active_adsr_io_active;	// \\src\\main\\scala\\Synth.scala:11:7, :31:22
 endmodule
 
@@ -2816,14 +2814,12 @@ module Synth_4(	// \\src\\main\\scala\\Synth.scala:11:7
   wire [15:0] _active_adsr_io_level;	// \\src\\main\\scala\\Synth.scala:31:22
   wire        _active_adsr_io_active;	// \\src\\main\\scala\\Synth.scala:31:22
   wire [7:0]  _osc_io_sample;	// \\src\\main\\scala\\Synth.scala:20:11
-  wire [24:0] _active_scaled_T_1 =
-    {{17{_osc_io_sample[7]}}, _osc_io_sample} * {9'h0, _active_adsr_io_level};	// \\src\\main\\scala\\Synth.scala:20:11, :31:22, :40:33
-  wire [25:0] active_scaled =
-    $signed({_active_scaled_T_1[24], _active_scaled_T_1}) / 26'shFFFF;	// \\src\\main\\scala\\Synth.scala:40:{33,47}
+  wire [23:0] _active_scaled_T_1 =
+    {{16{_osc_io_sample[7]}}, _osc_io_sample} * {8'h0, _active_adsr_io_level};	// \\src\\main\\scala\\Synth.scala:20:11, :31:22, :39:33, :40:21
   Oscillator_4 osc (	// \\src\\main\\scala\\Synth.scala:20:11
     .clock        (clock),
     .reset        (reset),
-    .io_increment (io_gate | _active_adsr_io_active ? io_increment : 32'h0),	// \\src\\main\\scala\\Synth.scala:31:22, :47:{26,35}
+    .io_increment (io_gate | _active_adsr_io_active ? io_increment : 32'h0),	// \\src\\main\\scala\\Synth.scala:31:22, :46:{26,35}
     .io_sample    (_osc_io_sample)
   );
   ADSREnvelope_4 active_adsr (	// \\src\\main\\scala\\Synth.scala:31:22
@@ -2833,7 +2829,7 @@ module Synth_4(	// \\src\\main\\scala\\Synth.scala:11:7
     .io_level  (_active_adsr_io_level),
     .io_active (_active_adsr_io_active)
   );
-  assign io_sample = _active_adsr_io_active ? active_scaled[7:0] : 8'h0;	// \\src\\main\\scala\\Synth.scala:11:7, :31:22, :40:47, :41:21
+  assign io_sample = _active_adsr_io_active ? _active_scaled_T_1[23:16] : 8'h0;	// \\src\\main\\scala\\Synth.scala:11:7, :31:22, :39:{33,47}, :40:21
   assign io_active = _active_adsr_io_active;	// \\src\\main\\scala\\Synth.scala:11:7, :31:22
 endmodule
 
