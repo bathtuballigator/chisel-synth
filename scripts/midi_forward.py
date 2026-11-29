@@ -1,3 +1,4 @@
+import argparse
 import queue
 import time
 import mido
@@ -25,13 +26,13 @@ QUIT_KEY = keyboard.Key.esc
 RESET_KEY = keyboard.Key.f3
 SEND_FILE_KEY = keyboard.Key.f1
 
-# Tracker-style piano layout: bottom row starts at Z = C4 (MIDI 60),
+# piano layout: bottom row starts at Z = C4 (MIDI 60),
 # top row starts at Q = C5. Black keys sit on the row above.
 KEYMAP = {
-    # bottom octave: Z S X D C V G B H N J M , L . ; /
+    # bottom octave: Z S X D C V G B H N J M , L . æ -
     "z": 60, "s": 61, "x": 62, "d": 63, "c": 64, "v": 65, "g": 66,
     "b": 67, "h": 68, "n": 69, "j": 70, "m": 71,
-    ",": 72, "l": 73, ".": 74, ";": 75, "/": 76,
+    ",": 72, "l": 73, ".": 74, "æ": 75, "-": 76,
     # top octave: Q 2 W 3 E R 5 T 6 Y 7 U I 9 O 0 P
     "q": 72, "2": 73, "w": 74, "3": 75, "e": 76, "r": 77, "5": 78,
     "t": 79, "6": 80, "y": 81, "7": 82, "u": 83,
@@ -120,7 +121,58 @@ class PcKeyboard:
             self.out.put(mido.Message("note_off", note=self.held.pop(ch), velocity=0))
 
 
+def resolve_midi(arg: str) -> Path:
+    """Accept a path, or a short name looked up in MIDI_FOLDER (".mid" optional)."""
+    p = Path(arg)
+    if p.is_file():
+        return p
+    for cand in (MIDI_FOLDER / arg, MIDI_FOLDER / f"{arg}.mid"):
+        if cand.is_file():
+            return cand
+    songs = ", ".join(sorted(f.stem for f in MIDI_FOLDER.glob("*.mid")))
+    raise argparse.ArgumentTypeError(f"no MIDI file {arg!r}. Available: {songs}")
+
+
+description = (
+"""
+Forward MIDI to the FPGA over serial.
+
+If a MIDI controller is detected:
+- It will default to forwarding MIDI from controller.
+If no controller is detected:
+- It will default to forwarding PC Keyboard as MIDI input
+
+> piano layout: bottom row starts at Z = C4 (MIDI 60),
+> top row starts at Q = C5. Black keys sit on the row above.
+> bottom octave: Z S X D C V G B H N J M , L . æ -
+
+Control Keys:
+- f1
+    - starts/stops playing given midi file
+    - stopping does not automatically send off notes (complement with f3)
+- f2
+    - swap between MIDI controller and PC Keyboard as input
+- f3
+    - hard resets all keys to off
+- esc
+    - reset keys and exit program 
+""")
+
+def parse_args() -> argparse.Namespace:
+    p = argparse.ArgumentParser(description=description, formatter_class=argparse.RawTextHelpFormatter)
+    p.add_argument("-p", "--port", default=SERIAL_PORT,
+                   help=f"serial port of the Nexys (default: {SERIAL_PORT})")
+    p.add_argument("-f", "--file", type=resolve_midi, default=MIDI_FILE,
+                   help=f"MIDI file path or song name in {MIDI_FOLDER.name}/ (default: {MIDI_FILE.stem})")
+    p.add_argument("-c", "--channels", type=int, nargs="*", default=PLAY_CHANNELS,
+                   help=f"MIDI file channels to play, none given = all (default: {PLAY_CHANNELS})")
+    return p.parse_args()
+
+
 def main() -> None:
+    args = parse_args()
+    serial_port, midi_path, play_channels = args.port, args.file, args.channels
+
     name = choose_input()
     port = None
     if name is not None:
@@ -133,20 +185,20 @@ def main() -> None:
         print("No MIDI input found, PC keyboard only")
     use_pc = name is None
 
-    print(f"Using: {name or 'PC keyboard'}  ->  {SERIAL_PORT} @ {BAUD}")
+    print(f"Using: {name or 'PC keyboard'}  ->  {serial_port} @ {BAUD}")
     print("Keys: Z = C4 (MIDI 60), Q = C5. "
           f"{'F2 toggles MIDI in / PC keyboard, ' if name else ''}Esc or Ctrl+C to stop")
     print(f"Mode: {'PC keyboard' if use_pc else 'MIDI in'}")
 
-    print("Loading MIDI file", MIDI_FILE)
-    midi_file = mido.MidiFile(MIDI_FILE).play()
+    print("Loading MIDI file", midi_path)
+    midi_file = mido.MidiFile(midi_path).play()
     print("Done loading MIDI file")
 
 
     pc_msgs: queue.Queue = queue.Queue()
     pc = PcKeyboard(pc_msgs, start_enabled=use_pc)
 
-    with serial.Serial(SERIAL_PORT, BAUD) as ser, \
+    with serial.Serial(serial_port, BAUD) as ser, \
             keyboard.Listener(on_press=pc.on_press, on_release=pc.on_release):
         try:
             while not pc.quit:
@@ -155,7 +207,7 @@ def main() -> None:
                     if msg is None:
                         pc.release_all()
                         continue
-                    if PLAY_CHANNELS and msg.channel not in PLAY_CHANNELS:
+                    if play_channels and msg.channel not in play_channels:
                         continue
                     ser.write(bytes(msg.bytes()))
                     print(msg)

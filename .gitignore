@@ -543,3 +543,7 @@ coursier
 index.scip
 CLAUDE.md
 .jvmopts
+/.Xil
+clockInfo.txt
+dfx_runtime.txt
+*.txt

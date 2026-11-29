@@ -54,11 +54,12 @@ It can be played live with a MIDI controller by connecting the FPGA to a compute
   - [Dependencies](#dependencies)
     - [JDK 11 or newer](#jdk-11-or-newer)
     - [SBT](#sbt)
-    - [Verilator](#verilator)
     - [Synthesis tool](#synthesis-tool)
     - [Python](#python)
     - [Venv](#venv)
   - [Requirements](#requirements)
+  - [How to Run](#how-to-run)
+    - [Examples](#examples)
   - [File Structure](#file-structure)
 - [Using the Synthesizer](#using-the-synthesizer)
   - [Configuration](#configuration)
@@ -68,11 +69,21 @@ It can be played live with a MIDI controller by connecting the FPGA to a compute
   - [Design](#design)
   - [Schematic](#schematic)
   - [Nexys DDR4 Audio Output Specs](#nexys-ddr4-audio-output-specs)
+  - [Midi](#midi)
+    - [Channel Messages](#channel-messages)
+    - [Running status](#running-status)
+    - [Status has precedence](#status-has-precedence)
+    - [System Messages](#system-messages)
+      - [System Common Messages](#system-common-messages)
+      - [System Real-Time Messages (top priority)](#system-real-time-messages-top-priority)
+    - [What our implementation does](#what-our-implementation-does)
+  - [Polyphony](#polyphony)
   - [Testing](#testing)
 - [Discussion](#discussion)
   - [Future prospects](#future-prospects)
     - [Desired Fixes](#desired-fixes)
     - [Desired Features](#desired-features)
+  - [Acknowledgements](#acknowledgements)
   - [AI Acknowledgements](#ai-acknowledgements)
 - [Sources](#sources)
 
@@ -82,7 +93,7 @@ It can be played live with a MIDI controller by connecting the FPGA to a compute
 
 | Term            | Alias     | Description                                                                                                                               |
 | --------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| Config file     | .env file | A file configuring the synthesizer. Voice types and Envelope                                                                              |
+| Config file     | .env file, spreadsheet | A file configuring the synthesizer. Voice types and Envelope                                                                              |
 | MIDI            | midi      | Serial protocol. Here used for sending on/off signals for specific notes. Protocol also has 16 channels and velocity which is unused here |
 | Midi Controller | Keyboard  | A device capable of sending Midi signals through a cable. Usually a Piano or Drumpad layout                                               |
 | ADSR Envelope   | Envelope  | Volume over time. Attack, decay and release are measured in ms. Sustain is a level from 0 to 1. ![alt text](docs/adsr_envelope.png)[^envelopeImg] |
@@ -102,11 +113,6 @@ We recommend using Java 11 or later LTS releases. [Adoptium](https://adoptium.ne
 ### SBT
 
 You can download it [here](https://www.scala-sbt.org/download.html).
-
-### Verilator
-
-The test with `svsim` needs Verilator installed.
-See Verilator installation instructions [here](https://verilator.org/guide/latest/install.html).
 
 ### Synthesis tool
 We used [Vivado 2025-1](https://www.amd.com/en/support/downloads/adaptive-socs-and-fpgas/development-tools/2025-1.html)
@@ -143,6 +149,81 @@ pip install -r ./scripts/requirements.txt
 - [Nexys4 DDR FPGA board](https://digilent.com/reference/programmable-logic/nexys-4-ddr/reference-manual)
 - Midi Keyboard (optional)
 - Aux cable
+
+## How to Run
+
+Look at [Configuration](#configuration) for how to configure the synth sound.
+
+1. Run
+```
+sbt "runMain Nexys4Gen"
+```
+This writes a `.sv` file to `generated/`.
+
+2. Synthesize and program onto FPGA
+3. (Optional) Plug Midi controller into PC
+4. Activate [Venv](#venv)
+5. Run midi forwarding script
+```
+python ./scripts/midi_forward.py
+```
+
+> ```
+> usage: midi_forward.py [-h] [-p PORT] [-f FILE] [-c [CHANNELS ...]]
+> 
+> Forward MIDI to the FPGA over serial.
+> 
+> If a MIDI controller is detected:
+> - It will default to forwarding MIDI from controller.
+> If no controller is detected:
+> - It will default to forwarding PC Keyboard as MIDI input
+> 
+> > piano layout: bottom row starts at Z = C4 (MIDI 60),
+> > top row starts at Q = C5. Black keys sit on the row above.
+> > bottom octave: Z S X D C V G B H N J M , L . æ -
+> 
+> Control Keys:
+> - f1
+>     - starts/stops playing given midi file
+>     - stopping does not automatically send off notes (complement with f3)
+> - f2
+>     - swap between MIDI controller and PC Keyboard as input
+> - f3
+>     - hard resets all keys to off
+> - esc
+>     - reset keys and exit program 
+> 
+> options:
+>   -h, --help            show this help message and exit
+>   -p PORT, --port PORT  serial port of the Nexys (default: COM11)
+>   -f FILE, --file FILE  MIDI file path or song name in midi/ (default: RushE)
+>   -c [CHANNELS ...], --channels [CHANNELS ...]
+>                         MIDI file channels to play, none given = all (default: [0, 1])
+> ```
+
+6. Jam🎶
+
+### Examples
+
+> [!note] .sv files found in `/generated`
+> > Use `xdc_files/Nexys4DDR_latest.xdc`
+
+> [!note] .mid files found in `/scripts/midi`
+> > Can be given as they are written here with the `-f` option 
+
+
+| Name                  | .sv file    | .mid file          | Notes                                             |
+| --------------------- | ----------- | ------------------ | ------------------------------------------------- |
+| Pokemon Battle        | bass        | PokemonBattle      |                                                   |
+| Techno                | bass        | blah-blah-blah     |                                                   |
+| Zelda Ocarina         | flute       | zelda              |                                                   |
+| Rush E                | threeVoices | RushE              | It is messy by design :p                          |
+| Square wave (No ADSR) | synth       |                    |                                                   |
+| Mario                 | synth       | mario-title-screen |                                                   |
+| Strings               | strings     |                    | Sounds nice when playing chords and holding notes |
+| Soft Techno Drum      | drum        |                    | Sounds nice when playing chords chopstick style.  |
+
+
 
 ## File Structure
 
@@ -339,6 +420,141 @@ endmodule
   - PWM frequency at least one order of magnitude higher than produced audio
   - System clock in the MHz should meet this constraint with plenty of room
 
+## Midi
+
+Midi is a standard for musical interfaces[^midiSpec].
+
+Midi is sent as a byte. With two types
+```
+1sss nnnn  // status
+0ddd dddd  // data
+```
+
+`sss` is one of 8 status types. `nnnn` is one of 16 channels. `ddd dddd` is the data. Status messages have MSB=1. Data has MSB=0. This means that we only have 7 bits per data packet. Making each channel able to have 128 distinct notes.
+
+The protocol starts messages off with a status (MSB=1). Followed by 1-2 data packets (MSB=0).
+
+### Channel Messages
+
+|     Status     |       Message       |    Data 1    |      Data 2      |
+| :------------: | :-----------------: | :----------: | :--------------: |
+| 8n (1000 nnnn) |      Note Off       |     note     | release velocity |
+| 9n (1001 nnnn) |       Note On       |     note     |     velocity     |
+| An (1010 nnnn) |   Poly Aftertouch   |     note     |     pressure     |
+| Bn (1011 nnnn) | Control Change (cc) | controller # |      value       |
+| Cn (1100 nnnn) |   Program Change    |   program    |        —         |
+| Dn (1101 nnnn) |  Channel Pressure   |   pressure   |        —         |
+| En (1110 nnnn) |     Pitch Bend      |     LSB      |       MSB        |
+
+> Table generated by opus 5.5
+
+
+### Running status
+> E.g. we want to send `noteOn` signal for multiple notes
+
+Additional status bytes of same type can be omitted
+
+> E,g The following packet trace is valid
+> 1. Status noteOn for channel 0 `0x90`
+> 2. note 0 `0x00`
+> 3. velocity 1 `0x01`
+> 4. note 1 `0x01`
+> 5. velocity 1 `0x01`
+> 6. ...
+>
+> Equivalent without omitting
+> 1. Status noteOn for channel 0 `0x90`
+> 2. note 0 `0x00`
+> 3. velocity 1 `0x01`
+> 4. Status noteOn for channel 0 `0x90`
+> 5. note 1 `0x01`
+> 7. velocity 1 `0x01`
+> 8. ...
+
+Receiving a [System common message](#system-common-messages) clears the running status
+
+### Status has precedence
+
+If a new status message comes immediately after a status message or after data1 when data2 is expected, the previous status is discarded.
+
+### System Messages
+
+`sss=111` i.e. status `0xFn` is for system messages.
+
+`0xF0-F7` is for [System Common Messages](#system-common-messages).
+
+`0xF8-FF` is for [System Real-Time Messages](#system-real-time-messages-top-priority).
+
+
+#### System Common Messages
+
+|  Byte |       Message      |                Data               |
+|:-----:|:------------------:|:---------------------------------:|
+| F0    | SysEx start        | any number of data bytes …        |
+| F1    | MTC Quarter Frame  | 1                                 |
+| F2    | Song Position      | 2 (14-bit, counted in 16th notes) |
+| F3    | Song Select        | 1                                 |
+| F6    | Tune Request       | 0                                 |
+| F7    | EOX (end of SysEx) | 0                                 |
+| F4 F5 | undefined: ignore  |                                   |
+
+> Table generated by opus 5.5
+
+#### System Real-Time Messages (top priority)
+
+They have priority over any other messages. They could appear when expecting a data packet. This should **not** discard the status.
+
+|     Byte     |                                                 Message                                                 |
+|:------------:|:-------------------------------------------------------------------------------------------------------:|
+| F8           | Timing Clock: 24 per quarter note                                                                       |
+| FA / FB / FC | Start / Continue / Stop                                                                                 |
+| FE           | Active Sensing: once a sender starts this, a 300 ms gap means the connection died, so silence all notes |
+| FF           | System Reset                                                                                            |
+| F9 FD        | undefined: ignore                                                                                       |
+
+> Table generated by opus 5.5
+
+### What our implementation does
+
+For our use case we just need note on and note off.
+
+We receive a status 0x90 (noteOn). Then first packet received (data1) is the note being held. The second packet (data2) is the velocity. We will not use velocity in our implementation.
+- With one catch
+  - When sending noteOn along with velocity 0. It should act as note Off.
+
+Since it works by on and off events, it means we need to keep track of which keys have been set to on.
+> `midiTop` provide an output `held: UInt(128.W)` for this
+>
+> ```scala
+>  when(isOn) {held(note) := true.B}
+>  when(isOff) {held(note) := false.B}
+> ```
+
+We drop system messages
+- [System common messages](#system-common-messages) set status to 0
+  - Implying a sort of idle state
+- [System Real-Time Messages](#system-real-time-messages-top-priority) are ignored gracefully
+
+
+## Polyphony
+
+The midi implementation technically allows all keys to be played at the same time.
+
+We can only play one frequency at a time per voice module. Therefore it scales every time we want to be able to play multiple keys at once (polyphony).
+
+Therefore we need to set a cap on how many of the held midi notes should be taken into consideration.
+
+We do this by
+- Having `polyphonyCount` in `Env.scala`
+  - `polyphonyCount` will be referred to as `n`
+- Going through `midi.held`
+- Count up when we meet a 1
+- Stop when no more 1s are present in held
+  - Or `count==n`
+- Output
+  - `Vec(n, UInt)` corresponding to Midi Value of held notes
+  - `Vec(n, Bool)` temperature coded for which of the `n` notes are active
+
 
 ## Testing
 
@@ -396,13 +612,29 @@ produce the expected PWM duty cycle.
   - Connect MIDI Usb to PMOD
   - Built into its own little synth maybe?
 
+## Acknowledgements
+
+UartRx from the [ip-contributions](https://github.com/freechipsproject/ip-contributions/blob/master/src/main/scala/chisel/lib/uart/Uart.scala) has been copied into `UartRx.scala`
+- ip-contributions/latest is version 5.0.0
+- ip-contributions follows template from https://unlicensed.org
 
 ## AI Acknowledgements
+
 Copilot in VSCode was used intermittently to auto-complete code.
 
+Claude Opus was used to create the `SevenSeg` functionality
+
+Claude Sonnet was used to create the `VerilogGen` object
+
+Claude Opus was used to research Midi
+- Teaching how it works
+- Which things to be aware of
+
+Claude Opus has made `build_all.tcl` for generating bitstream of all generated files.
 
 # Sources
 
 [^nexys4Manual]: https://digilent.com/reference/programmable-logic/nexys-4-ddr/reference-manual
 [^nexys4Pwm]: https://digilent.com/reference/programmable-logic/nexys-4-ddr/reference-manual#pulse-width_modulation
 [^envelopeImg]: https://commons.wikimedia.org/wiki/File:ADSR_v2.svg
+[^midiSpec]: https://drive.google.com/file/d/1ewRrvMEFRPlKon6nfSCxqnTMEu70sz0c/view 

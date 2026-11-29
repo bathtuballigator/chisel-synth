@@ -16,6 +16,7 @@ object Midi {
 // Loaded once per JVM, before hardware elaboration. Existing module API is retained.
 object Env {
 
+  val fileName: String = SynthConfig.configuredPath.getFileName().toString().split('.')(0)
   val config: SynthConfig = SynthConfig.load(SynthConfig.configuredPath)
   val voices: Vector[VoiceConfig] = config.voices
 
