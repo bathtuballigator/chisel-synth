@@ -701,6 +701,9 @@ We specified that the number of voices, voice types, and individual ADSR values 
 Unused voice types are not generated, and different config files can be supplied to change the number of voices, voice types, and individual ADSR values. As a true hardware generator, the synthesizer can be configured to generate only the necessary hardware for the specified voices and their parameters, optimizing resource usage on the FPGA.
 ### Presets Mapping
 The presets can be mapped to switches, allowing the user to select different envelope settings by toggling the switches. This is constrained by the size of the FPGA board since different presets will require different amounts of hardware resources. The synthesizer can be designed to accommodate a limited number of presets based on the available resources, and the user can select from the available presets using the switches on the FPGA board.
+### Golden Model Error
+When designing the golden model, we chose 0.05 for the maximum error a sound could have before being declared a failure. During most of our testing, the maximum deviation we see is around 0.012 for the square, sawtooth, and triangle oscillator types. However, when using the sine oscillator, it comes to a maximum error of ~0.035. We believe this is because of the optimizations we made to make the testing process faster for the sine oscillator. We had to decrease the maximum wave table depth from 1024 items to 32 items, significantly decreasing the accuracy of our sine oscillator. However, this is just for the testing, and when generating verilog files to be synthesized, we use the wavetable depth of 1024 as before. 
+
 
 ## Hardware Utilization
 
