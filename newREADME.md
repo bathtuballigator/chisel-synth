@@ -9,7 +9,8 @@
 - Rose Timlin (s260105) (`bathtuballigator`)
 - Lasse Nørbjerg (253860) (`lassenorbjerg`)
 
-> [!note] Pull request [#46](https://github.com/bathtuballigator/chisel-synth/pull/46/changes) was implemented by `nafissa21` but git was set up for a wrong email. The commit is therefore not attributed to her. 
+> [!note]
+> Pull request [#46](https://github.com/bathtuballigator/chisel-synth/pull/46/changes) was implemented by `nafissa21` but git was set up for a wrong email. The commit is therefore not attributed to her. 
 > It contains +137 lines.
 
 ## Description
@@ -207,10 +208,12 @@ python ./scripts/midi_forward.py
 
 ### Examples
 
-> [!note] .sv files found in `/generated`
+> [!note]
+> .sv files found in `/generated`
 > > Use `xdc_files/Nexys4DDR_latest.xdc`
 
-> [!note] .mid files found in `/scripts/midi`
+> [!note]
+> .mid files found in `/scripts/midi`
 > > Can be given as they are written here with the `-f` option 
 
 
