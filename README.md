@@ -451,8 +451,7 @@ level from 0 to 1.
 ### Setting it in the project
 
 The settings live in [`synth.env`](synth.env), one block per voice
-(`VOICE_0_`, `VOICE_1_`, `VOICE_2_`). See [configuration.md](docs/configuration.md)
-for the full file format.
+(`VOICE_0_`, `VOICE_1_`, `VOICE_2_`).
 
 ```dotenv
 VOICE_COUNT=1
