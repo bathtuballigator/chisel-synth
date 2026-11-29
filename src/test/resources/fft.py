@@ -87,7 +87,7 @@ if args.graphics:
     plt.savefig("sub.png")
     plt.close()
 
-sys.exit(0) if np.all(sub < 0.1) else sys.exit(1)
+sys.exit(0) if np.all(sub < 0.05) else sys.exit(1)
 
 # fourier = np.fft.rfft(data)
 # n = data.size

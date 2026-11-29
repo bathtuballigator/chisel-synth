@@ -687,7 +687,7 @@ mainly for debugging, and can also be toggled and printed with the `-g` flag.
 
 ### Comparison
 To compare the two computed FFTs, we simply subtract them. Then, if any values in the signal are above an error margin
-of 0.1, we flag the signal as being incorrect, and use the exit code of the program to indicate success or failure. 
+of 0.05, we flag the signal as being incorrect, and use the exit code of the program to indicate success or failure. 
 Scala can then read this exit code and use it to indicate the success or failure of the test as a whole. 
 
 
