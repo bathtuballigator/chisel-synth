@@ -59,6 +59,7 @@ It can be played live with a MIDI controller by connecting the FPGA to a compute
     - [Venv](#venv)
   - [Requirements](#requirements)
   - [How to Run](#how-to-run)
+    - [Examples](#examples)
   - [File Structure](#file-structure)
 - [Using the Synthesizer](#using-the-synthesizer)
   - [Configuration](#configuration)
@@ -201,6 +202,28 @@ python ./scripts/midi_forward.py
 > ```
 
 6. Jam🎶
+
+### Examples
+
+> [!note] .sv files found in `/generated`
+> > Use `xdc_files/Nexys4DDR_latest.xdc`
+
+> [!note] .mid files found in `/scripts/midi`
+> > Can be given as they are written here with the `-f` option 
+
+
+| Name                  | .sv file    | .mid file          | Notes                                             |
+| --------------------- | ----------- | ------------------ | ------------------------------------------------- |
+| Pokemon Battle        | bass        | PokemonBattle      |                                                   |
+| Techno                | bass        | blah-blah-blah     |                                                   |
+| Zelda Ocarina         | flute       | zelda              |                                                   |
+| Rush E                | threeVoices | RushE              | It is messy by design :p                          |
+| Square wave (No ADSR) | synth       |                    |                                                   |
+| Mario                 | synth       | mario-title-screen |                                                   |
+| Strings               | strings     |                    | Sounds nice when playing chords and holding notes |
+| Soft Techno Drum      | drum        |                    | Sounds nice when playing chords chopstick style.  |
+
+
 
 ## File Structure
 
