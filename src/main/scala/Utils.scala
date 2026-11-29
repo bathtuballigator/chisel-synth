@@ -126,8 +126,15 @@ class FirstNSetBits(n: Int, w: Int = 128) extends Module {
     }
     is(S.busy) {
       when(bits.orR) {
-        idx(cnt) := OHToUInt(oh)
-        vld(cnt) := true.B
+        // idx(cnt) := OHToUInt(oh)
+        // vld(cnt) := true.B
+        if (n==1){
+          idx(0):=OHToUInt(oh)
+          vld(0):=1.B
+        }else{
+          idx(cnt):=OHToUInt(oh)
+          vld(cnt):=1.B
+        }
         bits := rest
         cnt := cnt + 1.U
       }
