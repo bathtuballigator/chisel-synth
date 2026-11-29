@@ -322,17 +322,17 @@ Remove-Item Env:SYNTH_CONFIG
 
 Just replace `my/config/path` with the path to the config file and then run the sbt commands from the same terminal.
 
-| Setting | Values | Default |
-| --- | --- | --- |
-| `AMOUNT_FREQ` | 1-16 notes for the switch-based MVP | `16` |
-| `ROOT_MIDI_NOTE` | First MVP note, 0-127 (`60` = C4, `69` = A4) | `69` |
-| `VOICE_COUNT` | 1-3 voices | `1` |
-| `VOICE_n_TYPE` | `square`, `sine`, `sawtooth` or `triangle` | `square` |
-| `VOICE_n_ENVELOPE_ENABLED` | `true` for ADSR, `false` to turn it off | `false` |
-| `VOICE_n_ATTACK_MS` | Attack time in whole ms, 0 or higher | `10` |
-| `VOICE_n_DECAY_MS` | Decay time in whole ms, 0 or higher | `100` |
-| `VOICE_n_SUSTAIN` | Sustain level, 0-1 | `0.7` |
-| `VOICE_n_RELEASE_MS` | Release time in whole ms, 0 or higher | `200` |
+| Setting                    | Values                                       | Default  |
+| -------------------------- | -------------------------------------------- | -------- |
+| `AMOUNT_FREQ`              | 1-16 notes for the switch-based MVP          | `16`     |
+| `ROOT_MIDI_NOTE`           | First MVP note, 0-127 (`60` = C4, `69` = A4) | `69`     |
+| `VOICE_COUNT`              | 1-3 voices                                   | `1`      |
+| `VOICE_n_TYPE`             | `square`, `sine`, `sawtooth` or `triangle`   | `square` |
+| `VOICE_n_ENVELOPE_ENABLED` | `true` for ADSR, `false` to turn it off      | `false`  |
+| `VOICE_n_ATTACK_MS`        | Attack time in whole ms, 0 or higher         | `10`     |
+| `VOICE_n_DECAY_MS`         | Decay time in whole ms, 0 or higher          | `100`    |
+| `VOICE_n_SUSTAIN`          | Sustain level, 0-1                           | `0.7`    |
+| `VOICE_n_RELEASE_MS`       | Release time in whole ms, 0 or higher        | `200`    |
 
 The defaults are used when a setting is left out. `AMOUNT_FREQ` and `ROOT_MIDI_NOTE`
 are kept for the older switch-based MVP. The MIDI synth uses the notes received
