@@ -299,7 +299,17 @@ On Unix systems, we can select a different config file with:
 
 ```sh
 export SYNTH_CONFIG=my/config/path
+make
 ```
+
+On Powershell:
+
+```
+$env:SYNTH_CONFIG = "my/config/path"
+make
+Remove-Item Env:SYNTH_CONFIG
+```
+
 
 Just replace `my/config/path` with the path to the config file and then run the sbt commands from the same terminal.
 
