@@ -248,9 +248,15 @@ python ./scripts/midi_forward.py
 
 ## File Structure
 
-`.xdc` files are saved in `xdc_files/`. In case inputs change between branches etc. we want to keep them fairly tied to a feature.
+`.xdc` files are saved in `xdc_files/`. In case inputs change between branches etc. we want to keep them fairly tied to a feature. But we have a latest one `Nexys4DDR_latest.xdc`.
 
-The generated system verilog files are in `generated/`
+The generated system verilog files are in `generated/`.
+
+Helper scripts, along with the midi script, are in `scripts/`.
+
+Config files are in `config/`.
+
+Images are in `docs/`.
 
 The rest is typical chisel file structure
 
@@ -262,15 +268,13 @@ The rest is typical chisel file structure
 > ├── src/
 > │   ├── main/
 > │   │   └── scala/
-> │   │       └── mypackage/      # all lowercase, no underscores
-> │   │           ├── MyTop.scala # UpperCamelCase, matches top-level class
-> │   │           ├── MyModule.scala
-> │   │           └── MyBundle.scala
+> │   │       ├── MyTop.scala # UpperCamelCase, matches top-level class
+> │   │       ├── MyModule.scala
+> │   │       └── MyBundle.scala
 > │   └── test/
 > │       └── scala/
-> │           └── mypackage/          # mirrors main package structure
-> │               ├── MyTopSpec.scala
-> │               └── MyModuleSpec.scala
+> │           ├── MyTopSpec.scala
+> │           └── MyModuleSpec.scala
 > ├── .gitignore
 > └── README.md   
 > ```
@@ -642,7 +646,7 @@ the hardware simulation from Scala, and the software sound generation and analys
 ## Scala Simulation
 Our simulation starts by collecting output directly from the oscillators and compiling it into a
 list. That list of signal amplitudes is then written to a file so it can be accessed later by the python
-program running the analysis. The simulation program then runs the python script, and uses it's output to
+program running the analysis. The simulation program then runs the python script, and uses its output to
 determine whether the test was a success or not.
 
 ## Analysis In Python
