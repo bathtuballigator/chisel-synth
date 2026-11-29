@@ -36,7 +36,15 @@ class Synth(
     val level = adsr.io.level
     // Widen the unsigned gain before treating it as signed. This keeps the
     // oscillator's negative samples negative and maps full gain to unity.
-    val scaled = (osc.io.sample * level.zext) >> level.getWidth
+
+    // val scaled = (osc.io.sample * level.zext) >> level.getWidth
+    
+    // avoids asymmetry of signed mult by using magnitude and applying sign after
+    val prod=osc.io.sample*level.zext
+    val mag=Mux(prod < 0.S, -prod, prod)
+    val scaledMag=mag>>level.getWidth
+    val scaled=Mux(prod< 0.S,-scaledMag,scaledMag)
+
     io.sample := Mux(adsr.io.active, scaled, 0.S)
     adsr.io.active
   } else {
