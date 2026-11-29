@@ -2,3 +2,6 @@ mido
 python-rtmidi
 pyserial
 pynput
+numpy
+scipy
+matplotlib
